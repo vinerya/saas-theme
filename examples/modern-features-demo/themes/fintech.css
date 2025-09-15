@@ -1,0 +1,930 @@
+/* Fintech Theme - Professional Financial Services Design */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Primary Colors - Navy Blue */
+  --color-primary: #1e3a8a;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Secondary Colors - Premium Gold */
+  --color-secondary: #d97706;
+  --color-secondary-50: #fffbeb;
+  --color-secondary-100: #fef3c7;
+  --color-secondary-200: #fde68a;
+  --color-secondary-300: #fcd34d;
+  --color-secondary-400: #fbbf24;
+  --color-secondary-500: #f59e0b;
+  --color-secondary-600: #d97706;
+  --color-secondary-700: #b45309;
+  --color-secondary-800: #92400e;
+  --color-secondary-900: #78350f;
+
+  /* Accent Colors - Trust Green */
+  --color-accent: #059669;
+  --color-accent-50: #ecfdf5;
+  --color-accent-100: #d1fae5;
+  --color-accent-200: #a7f3d0;
+  --color-accent-300: #6ee7b7;
+  --color-accent-400: #34d399;
+  --color-accent-500: #10b981;
+  --color-accent-600: #059669;
+  --color-accent-700: #047857;
+  --color-accent-800: #065f46;
+  --color-accent-900: #064e3b;
+
+  /* Semantic Colors - Financial Standards */
+  --color-success: #059669;
+  --color-success-50: #ecfdf5;
+  --color-success-100: #d1fae5;
+  --color-success-500: #10b981;
+  --color-success-600: #059669;
+
+  --color-danger: #dc2626;
+  --color-danger-50: #fef2f2;
+  --color-danger-100: #fee2e2;
+  --color-danger-500: #ef4444;
+  --color-danger-600: #dc2626;
+
+  --color-warning: #f59e0b;
+  --color-warning-50: #fffbeb;
+  --color-warning-100: #fef3c7;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #d97706;
+
+  --color-info: #0284c7;
+  --color-info-50: #f0f9ff;
+  --color-info-100: #e0f2fe;
+  --color-info-500: #0ea5e9;
+  --color-info-600: #0284c7;
+
+  /* Background Colors - Premium Feel */
+  --color-background: #fefefe;
+  --color-surface: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+  --color-surface-elevated: #ffffff;
+  --color-surface-premium: #fffbf0;
+
+  /* Text Colors - High Contrast */
+  --color-text: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #ffffff;
+  --color-text-premium: #78350f;
+
+  /* Border Colors */
+  --color-border: #e2e8f0;
+  --color-border-hover: #cbd5e1;
+  --color-border-focus: var(--color-primary);
+  --color-border-premium: #fde68a;
+
+  /* Typography - Professional Financial Fonts */
+  --font-family-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-family-serif: 'Playfair Display', Georgia, serif;
+  --font-family-mono: 'Source Code Pro', 'Consolas', monospace;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+  --font-size-5xl: 3rem;
+
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --font-weight-extrabold: 800;
+  --font-weight-black: 900;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* Spacing - Premium Scale */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+  --spacing-4xl: 5rem;
+
+  /* Border Radius - Sophisticated */
+  --border-radius-sm: 0.25rem;
+  --border-radius-md: 0.375rem;
+  --border-radius-lg: 0.5rem;
+  --border-radius-xl: 0.75rem;
+  --border-radius-2xl: 1rem;
+  --border-radius-full: 9999px;
+
+  /* Shadows - Premium Depth */
+  --shadow-sm: 0 1px 2px 0 rgba(30, 58, 138, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(30, 58, 138, 0.1), 0 2px 4px -1px rgba(30, 58, 138, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(30, 58, 138, 0.1), 0 4px 6px -2px rgba(30, 58, 138, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(30, 58, 138, 0.1), 0 10px 10px -5px rgba(30, 58, 138, 0.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(30, 58, 138, 0.25);
+  --shadow-gold: 0 10px 25px -5px rgba(217, 119, 6, 0.2);
+
+  /* Transitions - Smooth and Premium */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --easing-easeOut: cubic-bezier(0.4, 0, 0.2, 1);
+  --easing-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  --easing-premium: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Modern CSS Features */
+  --grid-auto-fit-cards: repeat(auto-fit, minmax(350px, 1fr));
+  --grid-gap-responsive: clamp(1.5rem, 4vw, 2.5rem);
+  --grid-area-layout: "header header" "sidebar main" "footer footer";
+  --grid-template-sidebar: 300px 1fr;
+
+  --padding-inline-auto: clamp(1.5rem, 6vw, 3rem);
+  --margin-inline-auto: auto;
+  --inline-size-container: 100%;
+
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 16px;
+  --blur-xl: 24px;
+
+  /* Fintech Gradients */
+  --gradient-primary: linear-gradient(135deg, var(--color-primary-700) 0%, var(--color-primary-900) 100%);
+  --gradient-secondary: linear-gradient(135deg, var(--color-secondary-500) 0%, var(--color-secondary-700) 100%);
+  --gradient-accent: linear-gradient(135deg, var(--color-accent-500) 0%, var(--color-accent-700) 100%);
+  --gradient-hero: linear-gradient(135deg, var(--color-primary-800) 0%, var(--color-secondary-600) 100%);
+  --gradient-premium: linear-gradient(135deg, var(--color-secondary-400) 0%, var(--color-secondary-600) 50%, var(--color-primary-700) 100%);
+  --gradient-wealth: linear-gradient(135deg, var(--color-secondary-300) 0%, var(--color-secondary-500) 100%);
+  --gradient-trust: linear-gradient(135deg, var(--color-primary-600) 0%, var(--color-accent-600) 100%);
+
+  /* Financial Brand Elements */
+  --fintech-primary: var(--color-primary-800);
+  --fintech-gold: var(--color-secondary-600);
+  --fintech-trust: var(--color-accent-600);
+  --fintech-premium: var(--color-secondary-500);
+}
+
+/* Base Styles */
+body {
+  font-family: var(--font-family-sans);
+  background: var(--color-background);
+  color: var(--color-text);
+  line-height: var(--line-height-normal);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+}
+
+/* Financial Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-lg);
+}
+
+h1 {
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--fintech-primary);
+  font-family: var(--font-family-serif);
+}
+
+h2 {
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--fintech-primary);
+}
+
+h3 {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.fintech-title {
+  font-family: var(--font-family-serif);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--fintech-primary);
+  text-shadow: 0 2px 4px rgba(30, 58, 138, 0.1);
+}
+
+.premium-text {
+  background: var(--gradient-premium);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: var(--font-weight-bold);
+}
+
+.currency-display {
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-bold);
+  color: var(--fintech-gold);
+  font-size: var(--font-size-2xl);
+}
+
+/* Premium Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-md) var(--spacing-2xl);
+  border-radius: var(--border-radius-lg);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--easing-premium);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left var(--duration-slow) var(--easing-premium);
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-primary-800);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-2xl);
+  border-color: var(--color-primary-900);
+}
+
+.btn-secondary {
+  background: var(--gradient-secondary);
+  color: var(--color-text-inverse);
+  border-color: var(--color-secondary-700);
+  box-shadow: var(--shadow-gold);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-gold), var(--shadow-xl);
+  border-color: var(--color-secondary-800);
+}
+
+.btn-premium {
+  background: var(--gradient-premium);
+  color: var(--color-text-inverse);
+  border-color: var(--color-secondary-600);
+  box-shadow: var(--shadow-gold);
+  font-weight: var(--font-weight-bold);
+  position: relative;
+}
+
+.btn-premium::after {
+  content: '✦';
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  font-size: var(--font-size-xs);
+  color: var(--color-secondary-400);
+  animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.2);
+  }
+}
+
+.btn-premium:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: var(--shadow-2xl), 0 0 30px rgba(217, 119, 6, 0.3);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: var(--color-text-inverse);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Financial Cards */
+.card {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-xl);
+  padding: var(--spacing-2xl);
+  box-shadow: var(--shadow-md);
+  transition: all var(--duration-normal) var(--easing-premium);
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--gradient-primary);
+  border-radius: var(--border-radius-xl) var(--border-radius-xl) 0 0;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-2xl);
+  border-color: var(--color-primary-200);
+}
+
+.card-premium {
+  background: var(--color-surface-premium);
+  border: 2px solid var(--color-border-premium);
+  box-shadow: var(--shadow-gold);
+  position: relative;
+}
+
+.card-premium::before {
+  background: var(--gradient-premium);
+  height: 6px;
+}
+
+.card-premium::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.card-wealth {
+  background: var(--gradient-wealth);
+  color: var(--color-text-inverse);
+  border: none;
+  box-shadow: var(--shadow-gold), var(--shadow-xl);
+}
+
+.card-wealth::before {
+  display: none;
+}
+
+.card-header {
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-xl);
+  border-bottom: 2px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-title {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--fintech-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.card-subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: var(--spacing-xs);
+}
+
+.card-content {
+  color: var(--color-text-secondary);
+  line-height: var(--line-height-relaxed);
+  font-size: var(--font-size-lg);
+}
+
+.card-footer {
+  margin-top: var(--spacing-xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Financial Forms */
+.form-group {
+  margin-bottom: var(--spacing-2xl);
+}
+
+.form-label {
+  display: block;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  margin-bottom: var(--spacing-sm);
+  font-size: var(--font-size-base);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-input {
+  width: 100%;
+  padding: var(--spacing-lg) var(--spacing-xl);
+  border: 2px solid var(--color-border);
+  border-radius: var(--border-radius-lg);
+  font-size: var(--font-size-lg);
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  transition: all var(--duration-normal) var(--easing-premium);
+  font-family: var(--font-family-sans);
+  font-weight: var(--font-weight-medium);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+  background: var(--color-primary-50);
+  transform: translateY(-1px);
+}
+
+.form-input::placeholder {
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-weight: var(--font-weight-normal);
+}
+
+.form-input-premium {
+  border-color: var(--color-border-premium);
+  background: var(--color-surface-premium);
+}
+
+.form-input-premium:focus {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.1);
+  background: var(--color-secondary-50);
+}
+
+/* Financial Navigation */
+.nav {
+  background: var(--color-surface-elevated);
+  border-bottom: 3px solid var(--color-primary);
+  padding: var(--spacing-xl) 0;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.nav::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gradient-secondary);
+}
+
+.nav-brand {
+  font-family: var(--font-family-serif);
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-extrabold);
+  color: var(--fintech-primary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.nav-brand::before {
+  content: '◆';
+  color: var(--fintech-gold);
+  font-size: var(--font-size-2xl);
+}
+
+.nav-link {
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  padding: var(--spacing-sm) var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  font-weight: var(--font-weight-semibold);
+  font-size: var(--font-size-base);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all var(--duration-normal) var(--easing-premium);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  width: 0;
+  height: 3px;
+  background: var(--gradient-secondary);
+  transition: all var(--duration-normal) var(--easing-premium);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-50);
+  transform: translateY(-2px);
+}
+
+.nav-link:hover::after {
+  width: 80%;
+}
+
+.nav-link.active {
+  color: var(--color-primary);
+  background: var(--color-primary-100);
+  font-weight: var(--font-weight-bold);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Financial Alerts */
+.alert {
+  padding: var(--spacing-xl);
+  border-radius: var(--border-radius-lg);
+  border: 2px solid;
+  margin-bottom: var(--spacing-2xl);
+  font-weight: var(--font-weight-medium);
+  position: relative;
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-relaxed);
+}
+
+.alert::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 100%;
+  border-radius: var(--border-radius-lg) 0 0 var(--border-radius-lg);
+}
+
+.alert-success {
+  background: var(--color-success-50);
+  border-color: var(--color-success-200);
+  color: var(--color-success-700);
+}
+
+.alert-success::before {
+  background: var(--color-success-500);
+}
+
+.alert-danger {
+  background: var(--color-danger-50);
+  border-color: var(--color-danger-200);
+  color: var(--color-danger-700);
+}
+
+.alert-danger::before {
+  background: var(--color-danger-500);
+}
+
+.alert-warning {
+  background: var(--color-warning-50);
+  border-color: var(--color-warning-200);
+  color: var(--color-warning-700);
+}
+
+.alert-warning::before {
+  background: var(--color-warning-500);
+}
+
+.alert-info {
+  background: var(--color-info-50);
+  border-color: var(--color-info-200);
+  color: var(--color-info-700);
+}
+
+.alert-info::before {
+  background: var(--color-info-500);
+}
+
+.alert-premium {
+  background: var(--color-secondary-50);
+  border-color: var(--color-secondary-200);
+  color: var(--color-secondary-800);
+  box-shadow: var(--shadow-gold);
+}
+
+.alert-premium::before {
+  background: var(--gradient-secondary);
+}
+
+/* Financial Status Indicators */
+.status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-indicator::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-profitable {
+  background: var(--color-success-100);
+  color: var(--color-success-700);
+  border: 1px solid var(--color-success-300);
+}
+
+.status-profitable::before {
+  background: var(--color-success-500);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.status-loss {
+  background: var(--color-danger-100);
+  color: var(--color-danger-700);
+  border: 1px solid var(--color-danger-300);
+}
+
+.status-loss::before {
+  background: var(--color-danger-500);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+}
+
+.status-pending {
+  background: var(--color-warning-100);
+  color: var(--color-warning-700);
+  border: 1px solid var(--color-warning-300);
+}
+
+.status-pending::before {
+  background: var(--color-warning-500);
+  animation: pulse 2s infinite;
+}
+
+.status-premium {
+  background: var(--gradient-wealth);
+  color: var(--color-text-inverse);
+  border: 1px solid var(--color-secondary-400);
+  box-shadow: var(--shadow-gold);
+}
+
+.status-premium::before {
+  background: var(--color-secondary-200);
+  box-shadow: 0 0 15px rgba(217, 119, 6, 0.7);
+}
+
+/* Financial Tables */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface-elevated);
+  border-radius: var(--border-radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  font-size: var(--font-size-base);
+}
+
+.table th {
+  background: var(--gradient-primary);
+  color: var(--color-text-inverse);
+  padding: var(--spacing-xl);
+  text-align: left;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--font-size-sm);
+}
+
+.table td {
+  padding: var(--spacing-xl);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  vertical-align: top;
+  font-weight: var(--font-weight-medium);
+}
+
+.table tbody tr:hover {
+  background: var(--color-primary-50);
+  transform: scale(1.01);
+  box-shadow: var(--shadow-sm);
+}
+
+.table tbody tr:nth-child(even) {
+  background: var(--color-surface);
+}
+
+.table .currency {
+  font-family: var(--font-family-mono);
+  font-weight: var(--font-weight-bold);
+  color: var(--fintech-gold);
+}
+
+.table .positive {
+  color: var(--color-success-600);
+  font-weight: var(--font-weight-bold);
+}
+
+.table .negative {
+  color: var(--color-danger-600);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Financial Utilities */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: var(--fintech-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-muted { color: var(--color-text-muted); }
+.text-gold { color: var(--fintech-gold); }
+.text-premium { color: var(--fintech-premium); }
+.text-success { color: var(--color-success-600); }
+.text-danger { color: var(--color-danger-600); }
+
+.bg-primary { background: var(--gradient-primary); }
+.bg-secondary { background: var(--gradient-secondary); }
+.bg-surface { background-color: var(--color-surface); }
+.bg-premium { background: var(--gradient-premium); }
+.bg-wealth { background: var(--gradient-wealth); }
+
+.border { border: 2px solid var(--color-border); }
+.border-primary { border: 2px solid var(--color-primary); }
+.border-gold { border: 2px solid var(--color-secondary); }
+.border-premium { border: 2px solid var(--color-border-premium); }
+
+.rounded { border-radius: var(--border-radius-md); }
+.rounded-lg { border-radius: var(--border-radius-lg); }
+.rounded-xl { border-radius: var(--border-radius-xl); }
+.rounded-full { border-radius: var(--border-radius-full); }
+
+.shadow { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+.shadow-2xl { box-shadow: var(--shadow-2xl); }
+.shadow-gold { box-shadow: var(--shadow-gold); }
+
+.fintech-badge {
+  display: inline-block;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  background: var(--gradient-premium);
+  color: var(--color-text-inverse);
+  border-radius: var(--border-radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  :root {
+    --grid-template-sidebar: 1fr;
+    --grid-area-layout: "header" "main" "sidebar" "footer";
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+    --font-size-3xl: 1.5rem;
+    --font-size-4xl: 1.875rem;
+    --font-size-5xl: 2.25rem;
+    --padding-inline-auto: 1rem;
+  }
+
+  .card {
+    padding: var(--spacing-lg);
+  }
+
+  .btn {
+    padding: var(--spacing-sm) var(--spacing-lg);
+    font-size: var(--font-size-sm);
+  }
+
+  .table th,
+  .table td {
+    padding: var(--spacing-sm);
+    font-size: var(--font-size-sm);
+  }
+
+  .nav-brand {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* Print Styles */
+@media print {
+  .card {
+    box-shadow: none;
+    border: 2px solid var(--color-border);
+    break-inside: avoid;
+  }
+
+  .btn {
+    background: var(--color-background) !important;
+    color: var(--color-text) !important;
+    border: 2px solid var(--color-text);
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .btn-premium::after {
+    display: none;
+  }
+}
+
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: var(--color-text);
+    --shadow-sm: 0 2px 4px 0 rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 6px 12px -2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.3);
+    --shadow-xl: 0 20px 30px -6px rgba(0, 0, 0, 0.3);
+    --shadow-2xl: 0 30px 60px -12px rgba(0, 0, 0, 0.4);
+  }
+
+  .card::before {
+    height: 6px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn::before {
+    display: none;
+  }
+
+  .btn-premium::after {
+    animation: none;
+  }
+
+  .status-pending::before {
+    animation: none;
+  }
+}

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern CSS Features Demo - SaaS Theme Toolkit</title>
+    <link rel="stylesheet" href="modern-theme.css">
+    <style>
+        /* Demo-specific styles */
+        .demo-section {
+            margin-block: 2rem;
+            padding: 1.5rem;
+            border: 1px solid var(--color-secondary-200);
+            border-radius: var(--border-radius-lg);
+            background: var(--color-secondary-50);
+        }
+
+        .demo-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            color: var(--color-primary-700);
+            margin-block-end: 1rem;
+        }
+
+        .demo-description {
+            color: var(--color-secondary-600);
+            margin-block-end: 1.5rem;
+            line-height: var(--line-height-relaxed);
+        }
+
+        .feature-grid {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        .feature-card {
+            padding: 1rem;
+            background: white;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-sm);
+            border-inline-start: 4px solid var(--color-accent-500);
+        }
+
+        .code-block {
+            background: var(--color-secondary-900);
+            color: var(--color-secondary-100);
+            padding: 1rem;
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-family-mono);
+            font-size: var(--font-size-sm);
+            overflow-x: auto;
+            margin-block: 1rem;
+        }
+
+        .highlight {
+            background: var(--color-accent-100);
+            padding-inline: 0.25rem;
+            border-radius: var(--border-radius-sm);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Modern CSS Features Demo</h1>
+            <p>Comprehensive demonstration of modern CSS features integrated into the SaaS Theme Toolkit</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Container Queries Demo -->
+            <section class="demo-section">
+                <h2 class="demo-title">🔍 Container Queries</h2>
+                <p class="demo-description">
+                    Container queries allow components to adapt based on their container size, not just the viewport.
+                    Resize the browser or containers below to see the responsive behavior.
+                </p>
+
+                <div class="container-query-demo">
+                    <div class="responsive-card" data-container="card">
+                        <h3>Responsive Card</h3>
+                        <p>This card adapts its layout based on container width:</p>
+                        <ul>
+                            <li><span class="highlight">Small</span>: width &lt; 300px - Stacked layout</li>
+                            <li><span class="highlight">Medium</span>: 300px ≤ width &lt; 500px - Compact layout</li>
+                            <li><span class="highlight">Large</span>: width ≥ 500px - Full layout</li>
+                        </ul>
+                        <div class="card-content">
+                            <div class="card-image">📱</div>
+                            <div class="card-text">
+                                <h4>Dynamic Content</h4>
+                                <p>Content adapts to container size</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+@container card (width < 300px) {
+  .card-content { flex-direction: column; }
+  .card-image { font-size: 2rem; }
+}
+
+@container card (width >= 500px) {
+  .card-content { flex-direction: row; gap: 1rem; }
+  .card-image { font-size: 3rem; }
+}
+                </div>
+            </section>
+
+            <!-- CSS Layers Demo -->
+            <section class="demo-section">
+                <h2 class="demo-title">🎯 CSS Layers (@layer)</h2>
+                <p class="demo-description">
+                    CSS Layers provide explicit control over cascade order, making it easier to manage style precedence
+                    without relying on specificity hacks.
+                </p>
+
+                <div class="layers-demo">
+                    <div class="layered-component">
+                        <h3>Layered Styling</h3>
+                        <p>This component uses CSS layers for predictable styling:</p>
+                        <div class="layer-example">
+                            <div class="base-style">Base Layer</div>
+                            <div class="component-style">Component Layer</div>
+                            <div class="theme-style">Theme Layer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+@layer reset, base, components, utilities, theme;
+
+@layer base {
+  .layer-example div { padding: 0.5rem; margin: 0.25rem; }
+}
+
+@layer components {
+  .base-style { background: var(--color-primary-100); }
+}
+
+@layer theme {
+  .theme-style { background: var(--color-accent-200); }
+}
+                </div>
+            </section>
+
+            <!-- Logical Properties Demo -->
+            <section class="demo-section">
+                <h2 class="demo-title">🌐 Logical Properties</h2>
+                <p class="demo-description">
+                    Logical properties adapt to different writing modes and text directions, making internationalization easier.
+                    These properties use block (vertical) and inline (horizontal) directions instead of physical directions.
+                </p>
+
+                <div class="logical-properties-demo">
+                    <div class="logical-box" dir="ltr">
+                        <h3>Left-to-Right (LTR)</h3>
+                        <p>This box uses logical properties for spacing and borders.</p>
+                        <div class="logical-content">
+                            <span class="logical-highlight">margin-inline-start</span> creates consistent spacing
+                        </div>
+                    </div>
+
+                    <div class="logical-box" dir="rtl">
+                        <h3>Right-to-Left (RTL)</h3>
+                        <p>Same logical properties, different visual result.</p>
+                        <div class="logical-content">
+                            <span class="logical-highlight">margin-inline-start</span> adapts automatically
+                        </div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+.logical-box {
+  margin-block: 1rem;           /* top and bottom margins */
+  padding-inline: 1.5rem;       /* left and right padding */
+  border-inline-start: 4px solid var(--color-primary-500);
+}
+
+.logical-content {
+  margin-inline-start: 1rem;    /* adapts to text direction */
+  inline-size: 100%;            /* width in logical terms */
+}
+                </div>
+            </section>
+
+            <!-- Color Functions Demo -->
+            <section class="demo-section">
+                <h2 class="demo-title">🎨 Modern Color Functions</h2>
+                <p class="demo-description">
+                    Modern CSS color functions like OKLCH and color-mix() provide better color manipulation
+                    and more perceptually uniform color spaces.
+                </p>
+
+                <div class="color-functions-demo">
+                    <div class="color-palette">
+                        <div class="color-swatch oklch-primary">
+                            <h4>OKLCH Primary</h4>
+                            <code>oklch(0.5 0.2 250)</code>
+                        </div>
+                        <div class="color-swatch color-mix-tint">
+                            <h4>Color Mix Tint</h4>
+                            <code>color-mix(in oklch, primary 80%, white)</code>
+                        </div>
+                        <div class="color-swatch color-mix-shade">
+                            <h4>Color Mix Shade</h4>
+                            <code>color-mix(in oklch, primary 80%, black)</code>
+                        </div>
+                        <div class="color-swatch relative-color">
+                            <h4>Relative Color</h4>
+                            <code>from primary l(+20%)</code>
+                        </div>
+                    </div>
+
+                    <div class="gradient-demo">
+                        <div class="gradient-sunset">Sunset Gradient</div>
+                        <div class="gradient-ocean">Ocean Gradient</div>
+                        <div class="gradient-forest">Forest Gradient</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+/* OKLCH color space - more perceptually uniform */
+--color-primary: oklch(0.5 0.2 250);
+
+/* Color mixing in OKLCH space */
+--color-tint: color-mix(in oklch, var(--color-primary) 80%, white);
+--color-shade: color-mix(in oklch, var(--color-primary) 80%, black);
+
+/* Relative color syntax */
+--color-lighter: from var(--color-primary) l(+20%);
+--color-more-vibrant: from var(--color-primary) c(+30%);
+                </div>
+            </section>
+
+            <!-- Grid Layout Demo -->
+            <section class="demo-section">
+                <h2 class="demo-title">📐 Advanced Grid Layouts</h2>
+                <p class="demo-description">
+                    Modern CSS Grid with named areas and advanced features for complex layouts.
+                </p>
+
+                <div class="grid-demo">
+                    <div class="dashboard-layout">
+                        <div class="grid-header">Header</div>
+                        <div class="grid-sidebar">Sidebar</div>
+                        <div class="grid-main">Main Content</div>
+                        <div class="grid-aside">Aside</div>
+                        <div class="grid-footer">Footer</div>
+                    </div>
+                </div>
+
+                <div class="code-block">
+.dashboard-layout {
+  display: grid;
+  grid-template-areas:
+    "header header header"
+    "sidebar main aside"
+    "footer footer footer";
+  grid-template-columns: 250px 1fr 200px;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  min-height: 400px;
+}
+
+.grid-header { grid-area: header; }
+.grid-sidebar { grid-area: sidebar; }
+.grid-main { grid-area: main; }
+                </div>
+            </section>
+
+            <!-- Feature Detection Demo -->
+            <section class="demo-section">
+                <h2 class="demo-title">🔍 Feature Detection</h2>
+                <p class="demo-description">
+                    CSS feature queries (@supports) detect browser support and provide fallbacks.
+                </p>
+
+                <div class="feature-detection-demo">
+                    <div class="support-indicator container-queries">
+                        <span class="indicator"></span>
+                        Container Queries Support
+                    </div>
+                    <div class="support-indicator css-layers">
+                        <span class="indicator"></span>
+                        CSS Layers Support
+                    </div>
+                    <div class="support-indicator logical-properties">
+                        <span class="indicator"></span>
+                        Logical Properties Support
+                    </div>
+                    <div class="support-indicator color-functions">
+                        <span class="indicator"></span>
+                        Modern Color Functions Support
+                    </div>
+                </div>
+
+                <div class="code-block">
+@supports (container-type: inline-size) {
+  .support-indicator.container-queries .indicator {
+    background: var(--color-semantic-success);
+  }
+}
+
+@supports not (container-type: inline-size) {
+  .support-indicator.container-queries .indicator {
+    background: var(--color-semantic-error);
+  }
+}
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 SaaS Theme Toolkit - Modern CSS Features Demo</p>
+            <p>Built with Container Queries, CSS Layers, Logical Properties, and Modern Color Functions</p>
+        </footer>
+    </div>
+
+    <script>
+        // Feature detection JavaScript
+        function detectFeatureSupport() {
+            const features = {
+                containerQueries: CSS.supports('container-type', 'inline-size'),
+                cssLayers: CSS.supports('@layer', 'test'),
+                logicalProperties: CSS.supports('margin-inline-start', '1rem'),
+                colorFunctions: CSS.supports('color', 'oklch(0.5 0.2 250)')
+            };
+
+            // Update indicators
+            Object.entries(features).forEach(([feature, supported]) => {
+                const indicator = document.querySelector(`.support-indicator.${feature.replace(/([A-Z])/g, '-$1').toLowerCase()}`);
+                if (indicator) {
+                    indicator.classList.toggle('supported', supported);
+                    indicator.classList.toggle('unsupported', !supported);
+                }
+            });
+
+            console.log('Modern CSS Feature Support:', features);
+        }
+
+        // Run feature detection on load
+        document.addEventListener('DOMContentLoaded', detectFeatureSupport);
+
+        // Container query demo resize handler
+        function setupContainerDemo() {
+            const card = document.querySelector('.responsive-card');
+            if (card) {
+                const observer = new ResizeObserver(entries => {
+                    for (let entry of entries) {
+                        const width = entry.contentRect.width;
+                        console.log(`Container width: ${width}px`);
+                    }
+                });
+                observer.observe(card);
+            }
+        }
+
+        setupContainerDemo();
+    </script>
+</body>
+</html>

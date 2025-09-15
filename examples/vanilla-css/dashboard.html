@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloudMetrics Pro - Analytics Dashboard</title>
+    <link id="theme-css" rel="stylesheet" href="./dist/themes/base.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: var(--line-height-normal);
+            overflow-x: hidden;
+        }
+
+        /* Layout Structure */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: var(--color-surface);
+            border-right: 1px solid rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-lg);
+            position: fixed;
+            height: 100vh;
+            z-index: 1000;
+            transition: transform var(--duration-normal) var(--easing-ease-out);
+        }
+
+        .sidebar-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            background: var(--gradient-primary);
+            color: var(--color-white);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .logo i {
+            font-size: var(--font-size-2xl);
+        }
+
+        .nav-menu {
+            padding: var(--spacing-md) 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: var(--spacing-md) var(--spacing-lg);
+            color: var(--color-text);
+            text-decoration: none;
+            transition: all var(--duration-fast) var(--easing-ease-out);
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(0,0,0,0.05);
+            border-left-color: var(--color-primary);
+        }
+
+        .nav-item.active {
+            background: rgba(0,0,0,0.1);
+            border-left-color: var(--color-primary);
+            color: var(--color-primary);
+            font-weight: var(--font-weight-medium);
+        }
+
+        .nav-item i {
+            width: 20px;
+            margin-right: var(--spacing-md);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            background: var(--color-background);
+        }
+
+        /* Header */
+        .header {
+            background: var(--color-surface);
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: var(--color-background);
+            border: 1px solid rgba(0,0,0,0.1);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-sm) var(--spacing-md);
+            width: 300px;
+        }
+
+        .search-bar input {
+            border: none;
+            background: none;
+            outline: none;
+            flex: 1;
+            margin-left: var(--spacing-sm);
+            font-size: var(--font-size-sm);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .theme-selector {
+            position: relative;
+        }
+
+        .theme-selector select {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid rgba(0,0,0,0.2);
+            border-radius: var(--border-radius-md);
+            background: var(--color-background);
+            font-size: var(--font-size-sm);
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: relative;
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-full);
+            transition: background var(--duration-fast);
+        }
+
+        .notification-badge:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .notification-badge::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 8px;
+            height: 8px;
+            background: var(--color-danger);
+            border-radius: 50%;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            cursor: pointer;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-md);
+            transition: background var(--duration-fast);
+        }
+
+        .user-profile:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--border-radius-full);
+            background: var(--gradient-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-bold);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Dashboard Content */
+        .dashboard {
+            padding: var(--spacing-lg);
+        }
+
+        .dashboard-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .dashboard-title {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .dashboard-subtitle {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-lg);
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .metric-card {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.05);
+            transition: all var(--duration-normal) var(--easing-ease-out);
+        }
+
+        .metric-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .metric-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .metric-title {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-muted);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .metric-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--font-size-lg);
+            color: white;
+        }
+
+        .metric-value {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .metric-change {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: var(--font-size-sm);
+        }
+
+        .metric-change.positive {
+            color: var(--color-success);
+        }
+
+        .metric-change.negative {
+            color: var(--color-danger);
+        }
+
+        /* Charts Section */
+        .charts-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .chart-card {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .chart-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: var(--gradient-subtle);
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-lg);
+            border: 2px dashed rgba(0,0,0,0.1);
+        }
+
+        /* Data Table */
+        .table-section {
+            background: var(--color-surface);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .table-title {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: var(--spacing-sm);
+        }
+
+        .btn {
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all var(--duration-fast) var(--easing-ease-out);
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .btn-primary {
+            background: var(--color-primary);
+            color: var(--color-white);
+        }
+
+        .btn-primary:hover {
+            opacity: var(--opacity-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: var(--color-secondary);
+            color: var(--color-white);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: var(--spacing-md) var(--spacing-lg);
+            text-align: left;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .data-table th {
+            background: rgba(0,0,0,0.02);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-table tbody tr:hover {
+            background: rgba(0,0,0,0.02);
+        }
+
+        .status-badge {
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .status-active {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--color-success);
+        }
+
+        .status-pending {
+            background: rgba(255, 193, 7, 0.1);
+            color: var(--color-warning);
+        }
+
+        .status-inactive {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--color-danger);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .charts-section {
+                grid-template-columns: 1fr;
+            }
+
+            .search-bar {
+                width: 200px;
+            }
+        }
+
+        /* Theme Switching Animation */
+        .theme-switching {
+            transition: all var(--duration-normal) var(--easing-ease-out);
+        }
+
+        /* Loading States */
+        .loading-skeleton {
+            background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.1) 50%, rgba(0,0,0,0.05) 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Glassmorphism Elements */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(var(--blur-lg));
+            -webkit-backdrop-filter: blur(var(--blur-lg));
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-background);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-secondary);
+            border-radius: var(--border-radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>CloudMetrics Pro</span>
+                </div>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item active">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-users"></i>
+                    <span>Customers</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-credit-card"></i>
+                    <span>Payments</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-bell"></i>
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="breadcrumb">
+                        <i class="fas fa-home"></i>
+                        <span>Dashboard</span>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>Analytics</span>
+                    </div>
+
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search customers, orders, products...">
+                    </div>
+
+                    <div class="header-actions">
+                        <div class="theme-selector">
+                            <select id="theme-select" onchange="switchTheme(this.value)">
+                                <option value="base">Corporate Theme</option>
+                                <option value="client-a">Financial Services</option>
+                                <option value="client-b">Healthcare Platform</option>
+                            </select>
+                        </div>
+
+                        <div class="notification-badge">
+                            <i class="fas fa-bell"></i>
+                        </div>
+
+                        <div class="user-profile">
+                            <div class="avatar">JD</div>
+                            <div>
+                                <div style="font-size: var(--font-size-sm); font-weight: var(--font-weight-medium);">John Doe</div>
+                                <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Admin</div>
+                            </div>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard">
+                <div class="dashboard-header">
+                    <h1 class="dashboard-title">Analytics Dashboard</h1>
+                    <p class="dashboard-subtitle">Monitor your business performance and key metrics</p>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Total Revenue</div>
+                            <div class="metric-icon" style="background: var(--gradient-primary);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value">$847,392</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+12.5% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Active Customers</div>
+                            <div class="metric-icon" style="background: var(--gradient-secondary);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value">24,847</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+8.2% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Conversion Rate</div>
+                            <div class="metric-icon" style="background: var(--gradient-hero);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value">3.24%</div>
+                        <div class="metric-change negative">
+                            <i class="fas fa-arrow-down"></i>
+                            <span>-2.1% from last month</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <div class="metric-title">Average Order</div>
+                            <div class="metric-icon" style="background: var(--color-success);">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                        </div>
+                        <div class="metric-value">$156.78</div>
+                        <div class="metric-change positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>+5.7% from last month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-section">
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Revenue Trends</h3>
+                            <div class="btn-group">
+                                <button class="btn btn-outline">7D</button>
+                                <button class="btn btn-outline">30D</button>
+                                <button class="btn btn-primary">90D</button>
+                            </div>
+                        </div>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-area" style="font-size: 3rem; margin-right: var(--spacing-md);"></i>
+                            Revenue Chart Visualization
+                        </div>
+                    </div>
+
+                    <div class="chart-card">
+                        <div class="chart-header">
+                            <h3 class="chart-title">Traffic Sources</h3>
+                        </div>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie" style="font-size: 3rem; margin-right: var(--spacing-md);"></i>
+                            Traffic Distribution
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Table -->
+                <div class="table-section">
+                    <div class="table-header">
+                        <h3 class="table-title">Recent Customers</h3>
+                        <div class="table-actions">
+                            <button class="btn btn-outline">
+                                <i class="fas fa-download"></i>
+                                Export
+                            </button>
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                Add Customer
+                            </button>
+                        </div>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                                <th>Orders</th>
+                                <th>Total Spent</th>
+                                <th>Last Order</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                        <div class="avatar" style="background: var(--color-primary);">AS</div>
+                                        <div>
+                                            <div style="font-weight: var(--font-weight-medium);">Alice Smith</div>
+                                            <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">Premium Customer</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>alice.smith@email.com</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>47</td>
+                                <td>$12,847</td>
+                                <td>2 days ago</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                        <div class="avatar" style="background: var(--color-success);">BJ</div>
+                                        <div>
+                                            <div style="font-weight: var(--font-weight-medium);">Bob Johnson</div>
+                                            <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">Regular Customer</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>bob.johnson@email.com</td>
+                                <td><span class="status-badge status-pending">Pending</span></td>
+                                <td>23</td>
+                                <td>$5,432</td>
+                                <td>1 week ago</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                        <div class="avatar" style="background: var(--color-warning);">CD</div>
+                                        <div>
+                                            <div style="font-weight: var(--font-weight-medium);">Carol Davis</div>
+                                            <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">New Customer</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>carol.davis@email.com</td>
+                                <td><span class="status-badge status-active">Active</span></td>
+                                <td>8</td>
+                                <td>$1,247</td>
+                                <td>3 days ago</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: var(--spacing-sm);">
+                                        <div class="avatar" style="background: var(--color-danger);">DW</div>
+                                        <div>
+                                            <div style="font-weight: var(--font-weight-medium);">David Wilson</div>
+                                            <div style="font-size: var(--font-size-sm); color: var(--color-text-muted);">VIP Customer</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>david.wilson@email.com</td>
+                                <td><span class="status-badge status-inactive">Inactive</span></td>
+                                <td>156</td>
+                                <td>$28,934</td>
+                                <td>2 months ago</td>
+                                <td>
+                                    <button class="btn btn-outline" style="padding: var(--spacing-xs) var(--spacing-sm);">
+                                        <i class="fas fa-eye"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const themeNames = {
+            'base': 'Corporate Theme',
+            'client-a': 'Financial Services',
+            'client-b': 'Healthcare Platform'
+        };
+
+        function switchTheme(themeName) {
+            const themeLink = document.getElementById('theme-css');
+            const appContainer = document.querySelector('.app-container');
+
+            // Add switching animation
+            appContainer.classList.add('theme-switching');
+
+            // Update the CSS link
+            themeLink.href = `./dist/themes/${themeName}.css`;
+
+            // Remove animation class after transition
+            setTimeout(() => {
+                appContainer.classList.remove('theme-switching');
+            }, 300);
+
+            // Log the change for debugging
+            console.log(`🎨 Theme switched to: ${themeNames[themeName]}`);
+            console.log(`CSS file: ./dist/themes/${themeName}.css`);
+        }
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 CloudMetrics Pro Dashboard loaded');
+            console.log('Available themes:', Object.keys(themeNames));
+
+            // Add some interactive behaviors
+            const navItems = document.querySelectorAll('.nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+
+            // Simulate real-time data updates
+            setInterval(() => {
+                const metricValues = document.querySelectorAll('.metric-value');
+                metricValues.forEach(value => {
+                    // Add subtle animation to show "live" data
+                    value.style.transform = 'scale(1.02)';
+                    setTimeout(() => {
+                        value.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }, 30000); // Update every 30 seconds
+
+            // Add hover effects to metric cards
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(-2px)';
+                });
+            });
+
+            // Add click handlers for buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    // Add ripple effect
+                    const ripple = document.createElement('span');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.background = 'rgba(255,255,255,0.3)';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'ripple 0.6s linear';
+                    ripple.style.left = (e.clientX - this.offsetLeft) + 'px';
+                    ripple.style.top = (e.clientY - this.offsetTop) + 'px';
+
+                    this.appendChild(ripple);
+
+                    setTimeout(() => {
+                        ripple.remove();
+                    }, 600);
+                });
+            });
+        });
+
+        // Add ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

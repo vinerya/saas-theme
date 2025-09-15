@@ -1,0 +1,147 @@
+{
+  "$schema": "../../../schemas/theme.schema.json",
+  "extends": "./base.json",
+  "metadata": {
+    "name": "Financial Services Theme",
+    "version": "1.0.0",
+    "tenant": "client-a",
+    "description": "Professional financial services theme with trust-building colors",
+    "author": "SaaS Theme Team"
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#1e40af",
+      "secondary": "#374151",
+      "success": "#059669",
+      "danger": "#dc2626",
+      "warning": "#d97706",
+      "info": "#0284c7",
+      "background": "#f8fafc",
+      "surface": "#ffffff",
+      "text": "#1e293b",
+      "textMuted": "#64748b"
+    },
+    "typography": {
+      "fontFamily": {
+        "sans": ["Roboto", "system-ui", "sans-serif"]
+      },
+      "fontSize": {
+        "4xl": "2.5rem"
+      }
+    },
+    "spacing": {
+      "lg": "2rem",
+      "xl": "2.5rem"
+    },
+    "borderRadius": {
+      "md": "0.75rem",
+      "lg": "1.25rem"
+    },
+    "shadows": {
+      "md": "0 8px 16px -4px rgba(30, 64, 175, 0.15)",
+      "lg": "0 16px 24px -8px rgba(30, 64, 175, 0.2)"
+    },
+    "gradients": {
+      "primary": "linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%)",
+      "secondary": "linear-gradient(135deg, #374151 0%, #1f2937 100%)",
+      "hero": "linear-gradient(135deg, #1e40af 0%, #0284c7 50%, #0ea5e9 100%)",
+      "subtle": "linear-gradient(180deg, rgba(248,250,252,0.8) 0%, rgba(255,255,255,0.9) 100%)"
+    },
+    "animations": {
+      "duration": {
+        "fast": "100ms",
+        "normal": "250ms",
+        "slow": "400ms",
+        "slower": "600ms"
+      },
+      "easing": {
+        "ease": "ease",
+        "easeIn": "ease-in",
+        "easeOut": "ease-out",
+        "easeInOut": "ease-in-out",
+        "bounce": "cubic-bezier(0.175, 0.885, 0.32, 1.275)"
+      }
+    },
+    "effects": {
+      "blur": {
+        "sm": "3px",
+        "md": "6px",
+        "lg": "12px",
+        "xl": "20px"
+      },
+      "opacity": {
+        "disabled": 0.4,
+        "hover": 0.85,
+        "overlay": 0.95,
+        "ghost": 0.15
+      }
+    },
+    "components": {
+      "button": {
+        "variants": {
+          "primary": {
+            "background": "var(--gradient-primary)",
+            "color": "var(--color-white)",
+            "border": "none",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontSize": "var(--font-size-base)",
+            "fontWeight": "var(--font-weight-semibold)",
+            "boxShadow": "var(--shadow-lg)",
+            "transform": "translateY(0) scale(1)",
+            "transition": "all var(--duration-normal) var(--easing-bounce)"
+          },
+          "ghost": {
+            "background": "transparent",
+            "color": "var(--color-primary)",
+            "border": "2px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-sm) var(--spacing-lg)",
+            "fontSize": "var(--font-size-base)",
+            "fontWeight": "var(--font-weight-semibold)",
+            "boxShadow": "none",
+            "transform": "translateY(0) scale(1)",
+            "transition": "all var(--duration-normal) var(--easing-bounce)"
+          },
+          "warm": {
+            "background": "var(--gradient-warm)",
+            "color": "var(--color-text)",
+            "border": "1px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-xl)",
+            "padding": "var(--spacing-md) var(--spacing-xl)",
+            "fontSize": "var(--font-size-lg)",
+            "fontWeight": "var(--font-weight-medium)",
+            "boxShadow": "var(--shadow-md)",
+            "transform": "translateY(0)",
+            "transition": "all var(--duration-slow) var(--easing-easeOut)"
+          }
+        }
+      },
+      "card": {
+        "variants": {
+          "default": {
+            "background": "var(--color-surface)",
+            "border": "1px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "boxShadow": "var(--shadow-md)"
+          },
+          "elevated": {
+            "background": "var(--color-background)",
+            "border": "none",
+            "borderRadius": "var(--border-radius-xl)",
+            "padding": "var(--spacing-xl)",
+            "boxShadow": "var(--shadow-lg)"
+          },
+          "warm": {
+            "background": "var(--gradient-warm)",
+            "border": "2px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-xl)",
+            "padding": "var(--spacing-xl)",
+            "boxShadow": "var(--shadow-lg)"
+          }
+        }
+      }
+    }
+  }
+}

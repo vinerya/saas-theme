@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://saas-theme.dev/schemas/accessibility.schema.json",
+  "title": "Accessibility Validation Schema",
+  "description": "Schema for accessibility constraints and WCAG compliance rules",
+  "type": "object",
+  "properties": {
+    "wcagLevel": {
+      "type": "string",
+      "enum": ["AA", "AAA"],
+      "default": "AA",
+      "description": "WCAG compliance level"
+    },
+    "contrastRatios": {
+      "type": "object",
+      "properties": {
+        "normal": {
+          "type": "number",
+          "minimum": 4.5,
+          "description": "Minimum contrast ratio for normal text (WCAG AA: 4.5:1)"
+        },
+        "large": {
+          "type": "number",
+          "minimum": 3.0,
+          "description": "Minimum contrast ratio for large text (WCAG AA: 3:1)"
+        },
+        "enhanced": {
+          "type": "number",
+          "minimum": 7.0,
+          "description": "Enhanced contrast ratio for AAA compliance (7:1)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "minimumFontSize": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(px|rem|em)$",
+          "default": "16px",
+          "description": "Minimum font size for readability"
+        },
+        "maximumLineLength": {
+          "type": "integer",
+          "minimum": 45,
+          "maximum": 75,
+          "default": 65,
+          "description": "Maximum characters per line for readability"
+        },
+        "minimumLineHeight": {
+          "type": "number",
+          "minimum": 1.2,
+          "default": 1.5,
+          "description": "Minimum line height for readability"
+        }
+      },
+      "additionalProperties": false
+    },
+    "focusIndicators": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether focus indicators are required"
+        },
+        "minimumWidth": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(px|rem|em)$",
+          "default": "2px",
+          "description": "Minimum focus indicator width"
+        },
+        "style": {
+          "type": "string",
+          "enum": ["solid", "dashed", "dotted"],
+          "default": "solid",
+          "description": "Focus indicator style"
+        }
+      },
+      "additionalProperties": false
+    },
+    "colorBlindness": {
+      "type": "object",
+      "properties": {
+        "testTypes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["protanopia", "deuteranopia", "tritanopia", "achromatopsia"]
+          },
+          "default": ["protanopia", "deuteranopia", "tritanopia"],
+          "description": "Color blindness types to test against"
+        },
+        "requireNonColorIdentification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Require non-color methods for conveying information"
+        }
+      },
+      "additionalProperties": false
+    },
+    "motionSensitivity": {
+      "type": "object",
+      "properties": {
+        "respectPrefersReducedMotion": {
+          "type": "boolean",
+          "default": true,
+          "description": "Respect prefers-reduced-motion user preference"
+        },
+        "maxAnimationDuration": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(s|ms)$",
+          "default": "0.5s",
+          "description": "Maximum animation duration"
+        }
+      },
+      "additionalProperties": false
+    },
+    "touchTargets": {
+      "type": "object",
+      "properties": {
+        "minimumSize": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(px|rem|em)$",
+          "default": "44px",
+          "description": "Minimum touch target size (WCAG: 44x44px)"
+        },
+        "minimumSpacing": {
+          "type": "string",
+          "pattern": "^\\d+(\\.\\d+)?(px|rem|em)$",
+          "default": "8px",
+          "description": "Minimum spacing between touch targets"
+        }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "enforceContrast": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce contrast ratio validation"
+        },
+        "enforceFontSize": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce minimum font size"
+        },
+        "enforceFocusIndicators": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce focus indicator requirements"
+        },
+        "enforceColorBlindness": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enforce color blindness testing"
+        },
+        "strictMode": {
+          "type": "boolean",
+          "default": false,
+          "description": "Enable strict validation mode (fails on warnings)"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

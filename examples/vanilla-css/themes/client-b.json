@@ -1,0 +1,148 @@
+{
+  "$schema": "../../../schemas/theme.schema.json",
+  "extends": "./base.json",
+  "metadata": {
+    "name": "Healthcare Platform Theme",
+    "version": "1.0.0",
+    "tenant": "client-b",
+    "description": "Calming healthcare theme with trust-building greens and clean whites",
+    "author": "SaaS Theme Team"
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#059669",
+      "secondary": "#047857",
+      "success": "#10b981",
+      "danger": "#ef4444",
+      "warning": "#f59e0b",
+      "info": "#06b6d4",
+      "background": "#f0fdf4",
+      "surface": "#ffffff",
+      "text": "#064e3b",
+      "textMuted": "#6b7280"
+    },
+    "typography": {
+      "fontFamily": {
+        "sans": ["Inter", "system-ui", "sans-serif"]
+      },
+      "fontSize": {
+        "4xl": "2.25rem"
+      }
+    },
+    "spacing": {
+      "lg": "1.75rem",
+      "xl": "2.25rem"
+    },
+    "borderRadius": {
+      "md": "0.5rem",
+      "lg": "0.75rem"
+    },
+    "shadows": {
+      "md": "0 6px 12px -2px rgba(5, 150, 105, 0.1)",
+      "lg": "0 12px 20px -4px rgba(5, 150, 105, 0.15)"
+    },
+    "gradients": {
+      "primary": "linear-gradient(135deg, #059669 0%, #047857 100%)",
+      "secondary": "linear-gradient(135deg, #047857 0%, #065f46 100%)",
+      "hero": "linear-gradient(135deg, #059669 0%, #06b6d4 50%, #10b981 100%)",
+      "subtle": "linear-gradient(180deg, rgba(240,253,244,0.8) 0%, rgba(255,255,255,0.95) 100%)"
+    },
+    "animations": {
+      "duration": {
+        "fast": "150ms",
+        "normal": "300ms",
+        "slow": "450ms",
+        "slower": "600ms"
+      },
+      "easing": {
+        "ease": "ease",
+        "easeIn": "ease-in",
+        "easeOut": "ease-out",
+        "easeInOut": "ease-in-out",
+        "bounce": "cubic-bezier(0.4, 0.0, 0.2, 1)",
+        "smooth": "cubic-bezier(0.25, 0.46, 0.45, 0.94)"
+      }
+    },
+    "effects": {
+      "blur": {
+        "sm": "2px",
+        "md": "4px",
+        "lg": "8px",
+        "xl": "16px"
+      },
+      "opacity": {
+        "disabled": 0.5,
+        "hover": 0.9,
+        "overlay": 0.95,
+        "ghost": 0.05
+      }
+    },
+    "components": {
+      "button": {
+        "variants": {
+          "primary": {
+            "background": "var(--gradient-primary)",
+            "color": "var(--color-white)",
+            "border": "none",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontSize": "var(--font-size-base)",
+            "fontWeight": "var(--font-weight-medium)",
+            "boxShadow": "var(--shadow-md)",
+            "transform": "translateY(0)",
+            "transition": "all var(--duration-normal) var(--easing-smooth)"
+          },
+          "secondary": {
+            "background": "transparent",
+            "color": "var(--color-primary)",
+            "border": "1px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontSize": "var(--font-size-base)",
+            "fontWeight": "var(--font-weight-medium)",
+            "boxShadow": "none",
+            "transform": "translateY(0)",
+            "transition": "all var(--duration-normal) var(--easing-smooth)"
+          },
+          "soft": {
+            "background": "var(--gradient-subtle)",
+            "color": "var(--color-text)",
+            "border": "1px solid rgba(5, 150, 105, 0.2)",
+            "borderRadius": "var(--border-radius-xl)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontSize": "var(--font-size-base)",
+            "fontWeight": "var(--font-weight-medium)",
+            "boxShadow": "var(--shadow-sm)",
+            "transform": "translateY(0)",
+            "transition": "all var(--duration-normal) var(--easing-easeOut)"
+          }
+        }
+      },
+      "card": {
+        "variants": {
+          "default": {
+            "background": "var(--color-surface)",
+            "border": "1px solid rgba(5, 150, 105, 0.1)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "boxShadow": "var(--shadow-sm)"
+          },
+          "elevated": {
+            "background": "var(--color-surface)",
+            "border": "none",
+            "borderRadius": "var(--border-radius-xl)",
+            "padding": "var(--spacing-xl)",
+            "boxShadow": "var(--shadow-lg)"
+          },
+          "soft": {
+            "background": "var(--gradient-subtle)",
+            "border": "1px solid rgba(5, 150, 105, 0.15)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "boxShadow": "var(--shadow-md)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Theme Demo</title>
+    <link id="theme-css" rel="stylesheet" href="./dist/themes/base.css">
+    <style>
+        body {
+            font-family: var(--font-family-sans);
+            background: var(--color-background);
+            /* Add a subtle pattern background to make glassmorphism more visible */
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 200, 255, 0.3) 0%, transparent 50%);
+            color: var(--color-text);
+            margin: 0;
+            padding: var(--spacing-lg);
+            line-height: var(--line-height-normal);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background-color: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .theme-switcher {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .theme-switcher select {
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-md);
+            border: 1px solid var(--color-secondary);
+            font-size: var(--font-size-base);
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            margin-bottom: var(--spacing-lg);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .button {
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: none;
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            margin-right: var(--spacing-sm);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        .button.secondary {
+            background-color: var(--color-secondary);
+        }
+
+        .button.success {
+            background-color: var(--color-success);
+        }
+
+        .button.danger {
+            background-color: var(--color-danger);
+        }
+
+        .text-muted {
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        .typography-demo h1 {
+            font-size: var(--font-size-4xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .typography-demo h2 {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .color-palette {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: var(--spacing-sm);
+        }
+
+        .color-swatch {
+            height: 60px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .theme-indicator {
+            margin-top: var(--spacing-sm);
+            padding: var(--spacing-sm);
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-medium);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-switching {
+            opacity: 0.7;
+            transform: scale(0.98);
+        }
+
+        /* Advanced Styling Showcase */
+        .gradient-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .gradient-demo {
+            height: 80px;
+            border-radius: var(--border-radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-semibold);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .effects-showcase {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+
+        .effect-button {
+            background: var(--gradient-primary);
+            color: var(--color-white);
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transform: translateY(0) scale(1);
+        }
+
+        .effect-button:hover {
+            transform: translateY(-2px) scale(1.05);
+        }
+
+        .blur-demo {
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: 1px solid rgba(255,255,255,0.3);
+            min-width: 120px;
+            text-align: center;
+            font-size: var(--font-size-sm);
+        }
+
+        .opacity-demo {
+            padding: var(--spacing-md);
+            background: var(--color-primary);
+            color: var(--color-white);
+            border-radius: var(--border-radius-md);
+            min-width: 120px;
+            text-align: center;
+            font-size: var(--font-size-sm);
+        }
+
+        .glass-card {
+            margin-top: var(--spacing-md);
+            transition: all var(--duration-normal) var(--easing-easeOut);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl), 0 0 20px rgba(255,255,255,0.1);
+        }
+
+        h3 {
+            color: var(--color-primary);
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-top: var(--spacing-lg);
+            margin-bottom: var(--spacing-md);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>SaaS Theme Toolkit Demo</h1>
+            <p class="text-muted">Multi-tenant theming with CSS variables</p>
+
+            <div class="theme-switcher">
+                <label for="theme-select">Select Theme:</label>
+                <select id="theme-select" onchange="switchTheme(this.value)">
+                    <option value="base">Base Theme (Blue & Light)</option>
+                    <option value="client-a">Client A Theme (Red & Warm)</option>
+                    <option value="client-b">Client B Theme (Purple & Dark)</option>
+                </select>
+                <div id="theme-indicator" class="theme-indicator">
+                    Current: <span id="current-theme">Base Theme</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="typography-demo">
+                <h1>Typography Demo</h1>
+                <h2>Heading Level 2</h2>
+                <p>This is a paragraph demonstrating the base typography styles using CSS variables from the theme system. The font family, sizes, and weights are all controlled by design tokens.</p>
+                <p class="text-muted">This is muted text using the textMuted color token.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Button Components</h2>
+            <button class="button">Primary Button</button>
+            <button class="button secondary">Secondary Button</button>
+            <button class="button success">Success Button</button>
+            <button class="button danger">Danger Button</button>
+        </div>
+
+        <div class="card">
+            <h2>Color Palette</h2>
+            <div class="color-palette">
+                <div class="color-swatch" style="background-color: var(--color-primary)">Primary</div>
+                <div class="color-swatch" style="background-color: var(--color-secondary)">Secondary</div>
+                <div class="color-swatch" style="background-color: var(--color-success)">Success</div>
+                <div class="color-swatch" style="background-color: var(--color-danger)">Danger</div>
+                <div class="color-swatch" style="background-color: var(--color-warning); color: black;">Warning</div>
+                <div class="color-swatch" style="background-color: var(--color-info)">Info</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎨 Advanced Styling Features</h2>
+
+            <h3>Gradients</h3>
+            <div class="gradient-showcase">
+                <div class="gradient-demo" style="background: var(--gradient-primary)">Primary Gradient</div>
+                <div class="gradient-demo" style="background: var(--gradient-hero)">Hero Gradient</div>
+                <div class="gradient-demo" style="background: var(--gradient-secondary)">Secondary Gradient</div>
+            </div>
+
+            <h3>Animation & Effects</h3>
+            <div class="effects-showcase">
+                <button class="effect-button" style="transition: all var(--duration-normal) var(--easing-bounce);">Bounce Effect</button>
+                <div class="blur-demo" style="backdrop-filter: blur(var(--blur-md)); background: rgba(255,255,255,0.1);">Blur Effect</div>
+                <div class="opacity-demo" style="opacity: var(--opacity-hover);">Opacity Effect</div>
+            </div>
+
+            <h3>Glass Morphism</h3>
+            <div class="glassmorphism-container" style="
+                position: relative;
+                background: var(--gradient-hero);
+                border-radius: var(--border-radius-xl);
+                padding: var(--spacing-md);
+                margin: var(--spacing-md) 0;
+            ">
+                <div class="glass-card" style="
+                    background: rgba(255, 255, 255, 0.15);
+                    backdrop-filter: blur(var(--blur-lg));
+                    -webkit-backdrop-filter: blur(var(--blur-lg));
+                    border: 1px solid rgba(255, 255, 255, 0.3);
+                    border-radius: var(--border-radius-lg);
+                    padding: var(--spacing-lg);
+                    box-shadow: var(--shadow-xl);
+                    color: var(--color-white);
+                    position: relative;
+                    z-index: 2;
+                ">
+                    <h4 style="margin-top: 0; color: var(--color-white);">Glassmorphism Effect</h4>
+                    <p>This card demonstrates glassmorphism effects with backdrop blur and transparency. The background is blurred while maintaining readability.</p>
+                    <div style="
+                        background: rgba(255, 255, 255, 0.2);
+                        backdrop-filter: blur(var(--blur-sm));
+                        -webkit-backdrop-filter: blur(var(--blur-sm));
+                        border-radius: var(--border-radius-md);
+                        padding: var(--spacing-sm);
+                        margin-top: var(--spacing-sm);
+                        border: 1px solid rgba(255, 255, 255, 0.2);
+                    ">
+                        <small>Nested glass element with lighter blur</small>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Blur Effects Showcase</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--spacing-md); margin: var(--spacing-md) 0;">
+                <div style="
+                    background: var(--gradient-primary);
+                    padding: var(--spacing-md);
+                    border-radius: var(--border-radius-md);
+                    color: white;
+                    text-align: center;
+                    position: relative;
+                ">
+                    <div style="filter: blur(var(--blur-sm)); position: absolute; inset: 0; background: inherit; border-radius: inherit;"></div>
+                    <div style="position: relative; z-index: 1;">Blur SM</div>
+                </div>
+                <div style="
+                    background: var(--gradient-secondary);
+                    padding: var(--spacing-md);
+                    border-radius: var(--border-radius-md);
+                    color: white;
+                    text-align: center;
+                    position: relative;
+                ">
+                    <div style="filter: blur(var(--blur-md)); position: absolute; inset: 0; background: inherit; border-radius: inherit;"></div>
+                    <div style="position: relative; z-index: 1;">Blur MD</div>
+                </div>
+                <div style="
+                    background: var(--gradient-hero);
+                    padding: var(--spacing-md);
+                    border-radius: var(--border-radius-md);
+                    color: white;
+                    text-align: center;
+                    position: relative;
+                ">
+                    <div style="filter: blur(var(--blur-lg)); position: absolute; inset: 0; background: inherit; border-radius: inherit;"></div>
+                    <div style="position: relative; z-index: 1;">Blur LG</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Spacing & Layout</h2>
+            <p>All spacing in this demo uses CSS variables:</p>
+            <ul>
+                <li>Padding: <code>var(--spacing-lg)</code></li>
+                <li>Margins: <code>var(--spacing-xl)</code></li>
+                <li>Border radius: <code>var(--border-radius-lg)</code></li>
+                <li>Box shadows: <code>var(--shadow-md)</code></li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const themeNames = {
+            'base': 'Base Theme (Blue & Light)',
+            'client-a': 'Client A Theme (Red & Warm)',
+            'client-b': 'Client B Theme (Purple & Dark)'
+        };
+
+        function switchTheme(themeName) {
+            const themeLink = document.getElementById('theme-css');
+            const currentThemeSpan = document.getElementById('current-theme');
+            const container = document.querySelector('.container');
+
+            // Add switching animation
+            container.classList.add('theme-switching');
+
+            // Update the CSS link
+            themeLink.href = `./dist/themes/${themeName}.css`;
+
+            // Update the indicator text
+            currentThemeSpan.textContent = themeNames[themeName] || themeName;
+
+            // Remove animation class after transition
+            setTimeout(() => {
+                container.classList.remove('theme-switching');
+            }, 300);
+
+            // Log the change for debugging
+            console.log(`Theme switched to: ${themeName}`);
+            console.log(`CSS file: ./dist/themes/${themeName}.css`);
+        }
+
+        // Add some interactivity
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🎨 SaaS Theme Demo loaded');
+            console.log('Available themes:', Object.keys(themeNames));
+
+            // Set initial theme indicator
+            const select = document.getElementById('theme-select');
+            const currentThemeSpan = document.getElementById('current-theme');
+            currentThemeSpan.textContent = themeNames[select.value];
+        });
+    </script>
+</body>
+</html>

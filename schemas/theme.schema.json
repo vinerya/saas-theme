@@ -1,0 +1,1607 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://saas-theme.dev/schemas/theme.schema.json",
+  "title": "SaaS Theme Schema",
+  "description": "Schema for validating SaaS theme token files",
+  "type": "object",
+  "definitions": {
+    "colorValue": {
+      "oneOf": [
+        {
+          "type": "string",
+          "description": "A valid CSS color string (hex, rgb, rgba, hsl, etc.)"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "light": { "type": "string" },
+            "dark": { "type": "string" },
+            "highContrast": { "type": "string" }
+          },
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "JSON Schema reference"
+    },
+    "extends": {
+      "type": "string",
+      "description": "Path to parent theme file for inheritance"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Human-readable theme name"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "Semantic version"
+        },
+        "tenant": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Tenant identifier (lowercase, alphanumeric, hyphens)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Theme description"
+        },
+        "author": {
+          "type": "string",
+          "description": "Theme author"
+        }
+      },
+      "required": ["name", "version", "tenant"],
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "colors": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9-]*$": {
+              "$ref": "#/definitions/colorValue"
+            }
+          },
+          "additionalProperties": false
+        },
+        "typography": {
+          "type": "object",
+          "properties": {
+            "fontFamily": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "minItems": 1
+                }
+              },
+              "additionalProperties": false
+            },
+            "fontSize": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "type": "string",
+                  "pattern": "^\\d+(\\.\\d+)?(px|rem|em)$",
+                  "description": "Font size with valid units"
+                }
+              },
+              "additionalProperties": false
+            },
+            "fontWeight": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 900,
+                      "multipleOf": 100
+                    },
+                    {
+                      "type": "string",
+                      "enum": ["thin", "extralight", "light", "normal", "medium", "semibold", "bold", "extrabold", "black"]
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "lineHeight": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "oneOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 3
+                    },
+                    {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%)$"
+                    }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "spacing": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9-]*$": {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%)$",
+              "description": "Spacing value with valid units"
+            }
+          },
+          "additionalProperties": false
+        },
+        "borderRadius": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9-]*$": {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%)$",
+              "description": "Border radius with valid units"
+            }
+          },
+          "additionalProperties": false
+        },
+        "shadows": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9-]*$": {
+              "type": "string",
+              "pattern": "^(\\d+(\\.\\d+)?(px|rem|em)\\s+){2,4}(#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})|rgba?\\([^)]+\\))$",
+              "description": "Box shadow definition"
+            }
+          },
+          "additionalProperties": false
+        },
+        "breakpoints": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9-]*$": {
+              "type": "string",
+              "pattern": "^\\d+(\\.\\d+)?px$",
+              "description": "Breakpoint in pixels"
+            }
+          },
+          "additionalProperties": false
+        },
+        "gradients": {
+          "type": "object",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9-]*$": {
+              "type": "string",
+              "pattern": "^(linear|radial|conic)-gradient\\([^)]+\\)$",
+              "description": "CSS gradient definition"
+            }
+          },
+          "additionalProperties": false
+        },
+        "animations": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "type": "string",
+                  "pattern": "^\\d+(\\.\\d+)?(ms|s)$",
+                  "description": "Animation duration"
+                }
+              },
+              "additionalProperties": false
+            },
+            "easing": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "type": "string",
+                  "pattern": "^(ease|ease-in|ease-out|ease-in-out|linear|cubic-bezier\\([^)]+\\))$",
+                  "description": "Animation easing function"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "effects": {
+          "type": "object",
+          "properties": {
+            "blur": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "type": "string",
+                  "pattern": "^\\d+(\\.\\d+)?(px|rem|em)$",
+                  "description": "Blur radius"
+                }
+              },
+              "additionalProperties": false
+            },
+            "opacity": {
+              "type": "object",
+              "patternProperties": {
+                "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "description": "Opacity value"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "components": {
+          "type": "object",
+          "properties": {
+            "button": {
+              "type": "object",
+              "properties": {
+                "variants": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "background": { "type": "string" },
+                        "color": { "type": "string" },
+                        "border": { "type": "string" },
+                        "borderRadius": { "type": "string" },
+                        "padding": { "type": "string" },
+                        "fontSize": { "type": "string" },
+                        "fontWeight": { "type": ["string", "number"] },
+                        "boxShadow": { "type": "string" },
+                        "transform": { "type": "string" },
+                        "transition": { "type": "string" }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "card": {
+              "type": "object",
+              "properties": {
+                "variants": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "background": { "type": "string" },
+                        "border": { "type": "string" },
+                        "borderRadius": { "type": "string" },
+                        "padding": { "type": "string" },
+                        "boxShadow": { "type": "string" },
+                        "backdropFilter": { "type": "string" }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "modern": {
+          "type": "object",
+          "description": "Modern CSS features tokens",
+          "properties": {
+            "grid": {
+              "type": "object",
+              "properties": {
+                "templates": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "description": "CSS Grid template definition"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "areas": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "description": "CSS Grid areas definition"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "gaps": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%|vw|vh|clamp\\([^)]+\\))$",
+                      "description": "Grid gap value with valid units or clamp function"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "autoFit": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^repeat\\(auto-fit,\\s*minmax\\([^)]+\\)\\)$",
+                      "description": "CSS Grid auto-fit pattern"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "autoFill": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^repeat\\(auto-fill,\\s*minmax\\([^)]+\\)\\)$",
+                      "description": "CSS Grid auto-fill pattern"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "containerQueries": {
+              "type": "object",
+              "properties": {
+                "containers": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": ["inline-size", "block-size", "size", "style"]
+                        },
+                        "name": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$"
+                        }
+                      },
+                      "required": ["type"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "queries": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "condition": {
+                          "type": "string",
+                          "description": "Container query condition"
+                        },
+                        "styles": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z-]+$": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["condition", "styles"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "layers": {
+              "type": "object",
+              "properties": {
+                "order": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$"
+                  },
+                  "description": "CSS Layer order definition"
+                },
+                "definitions": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "styles": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z0-9.#:-]+$": {
+                              "oneOf": [
+                                { "type": "string" },
+                                {
+                                  "type": "object",
+                                  "patternProperties": {
+                                    "^[a-zA-Z-]+$": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              ]
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "priority": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        }
+                      },
+                      "required": ["styles"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "logicalProperties": {
+              "type": "object",
+              "properties": {
+                "inlineSize": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%|vw|vh|clamp\\([^)]+\\))$",
+                      "description": "Inline size value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "blockSize": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%|vw|vh|clamp\\([^)]+\\))$",
+                      "description": "Block size value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "insetInline": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^(auto|\\d+(\\.\\d+)?(px|rem|em|%))$",
+                      "description": "Inline inset value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "insetBlock": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^(auto|\\d+(\\.\\d+)?(px|rem|em|%))$",
+                      "description": "Block inset value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "marginInline": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^(auto|\\d+(\\.\\d+)?(px|rem|em|%))$",
+                      "description": "Inline margin value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "marginBlock": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^(auto|\\d+(\\.\\d+)?(px|rem|em|%))$",
+                      "description": "Block margin value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "paddingInline": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%)$",
+                      "description": "Inline padding value"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "paddingBlock": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(px|rem|em|%)$",
+                      "description": "Block padding value"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "colorFunctions": {
+              "type": "object",
+              "properties": {
+                "oklch": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^oklch\\([^)]+\\)$",
+                      "description": "OKLCH color function"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "oklab": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^oklab\\([^)]+\\)$",
+                      "description": "OKLAB color function"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "lch": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^lch\\([^)]+\\)$",
+                      "description": "LCH color function"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "lab": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^lab\\([^)]+\\)$",
+                      "description": "LAB color function"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "colorMix": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "string",
+                      "pattern": "^color-mix\\([^)]+\\)$",
+                      "description": "Color-mix function"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "advanced": {
+              "type": "object",
+              "description": "Advanced CSS features tokens",
+              "properties": {
+                "anchorPositioning": {
+                  "type": "object",
+                  "properties": {
+                    "anchors": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z][a-zA-Z0-9-]*$",
+                              "description": "Anchor name identifier"
+                            },
+                            "element": {
+                              "type": "string",
+                              "description": "CSS selector for the anchor element"
+                            },
+                            "fallback": {
+                              "type": "object",
+                              "properties": {
+                                "position": {
+                                  "type": "string",
+                                  "enum": ["absolute", "fixed", "relative"]
+                                },
+                                "top": { "type": "string" },
+                                "right": { "type": "string" },
+                                "bottom": { "type": "string" },
+                                "left": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["name"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "positions": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "anchor": {
+                              "type": "string",
+                              "description": "Reference to anchor name"
+                            },
+                            "positionAnchor": { "type": "string" },
+                            "insetArea": { "type": "string" },
+                            "positionArea": { "type": "string" },
+                            "anchorSize": { "type": "string" },
+                            "fallbackStrategy": {
+                              "type": "string",
+                              "enum": ["flip", "shift", "hide", "custom"]
+                            },
+                            "customFallback": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^[a-zA-Z-]+$": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["anchor"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "viewTransitions": {
+                  "type": "object",
+                  "properties": {
+                    "transitions": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "duration": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(ms|s)$" },
+                            "easing": { "type": "string" },
+                            "delay": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(ms|s)$" },
+                            "viewTransitionName": { "type": "string" },
+                            "oldImage": {
+                              "type": "object",
+                              "properties": {
+                                "animation": { "type": "string" },
+                                "mixBlendMode": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            },
+                            "newImage": {
+                              "type": "object",
+                              "properties": {
+                                "animation": { "type": "string" },
+                                "mixBlendMode": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            },
+                            "group": {
+                              "type": "object",
+                              "properties": {
+                                "animation": { "type": "string" },
+                                "isolate": { "type": "boolean" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "animations": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "keyframes": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^(\\d+%|from|to)$": {
+                                  "type": "object",
+                                  "patternProperties": {
+                                    "^[a-zA-Z-]+$": { "type": "string" }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "duration": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(ms|s)$" },
+                            "easing": { "type": "string" },
+                            "fillMode": {
+                              "type": "string",
+                              "enum": ["none", "forwards", "backwards", "both"]
+                            }
+                          },
+                          "required": ["keyframes", "duration"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "fallbacks": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "property": { "type": "string" },
+                            "duration": { "type": "string", "pattern": "^\\d+(\\.\\d+)?(ms|s)$" },
+                            "easing": { "type": "string" }
+                          },
+                          "required": ["property", "duration"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "cssNesting": {
+                  "type": "object",
+                  "properties": {
+                    "rules": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "selector": { "type": "string" },
+                            "nested": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^[a-zA-Z0-9.#:&-]+$": {
+                                  "oneOf": [
+                                    { "type": "string" },
+                                    {
+                                      "type": "object",
+                                      "patternProperties": {
+                                        "^[a-zA-Z-]+$": { "type": "string" }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "fallback": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^[a-zA-Z0-9.#:-]+$": {
+                                  "oneOf": [
+                                    { "type": "string" },
+                                    {
+                                      "type": "object",
+                                      "patternProperties": {
+                                        "^[a-zA-Z-]+$": { "type": "string" }
+                                      },
+                                      "additionalProperties": false
+                                    }
+                                  ]
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["selector", "nested"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "mediaQueries": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "condition": { "type": "string" },
+                            "nested": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^[a-zA-Z0-9.#:-]+$": {
+                                  "type": "object",
+                                  "patternProperties": {
+                                    "^[a-zA-Z-]+$": { "type": "string" }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["condition", "nested"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "containerQueries": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "condition": { "type": "string" },
+                            "nested": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^[a-zA-Z0-9.#:-]+$": {
+                                  "type": "object",
+                                  "patternProperties": {
+                                    "^[a-zA-Z-]+$": { "type": "string" }
+                                  },
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["condition", "nested"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "houdiniWorklets": {
+                  "type": "object",
+                  "properties": {
+                    "paintWorklets": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "name": { "type": "string" },
+                            "url": { "type": "string", "format": "uri" },
+                            "properties": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^--[a-zA-Z][a-zA-Z0-9-]*$": {
+                                  "type": "object",
+                                  "properties": {
+                                    "syntax": { "type": "string" },
+                                    "initialValue": { "type": "string" },
+                                    "inherits": { "type": "boolean" }
+                                  },
+                                  "required": ["syntax", "initialValue"],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "additionalProperties": false
+                            },
+                            "fallback": {
+                              "type": "object",
+                              "properties": {
+                                "background": { "type": "string" },
+                                "backgroundImage": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["name", "url"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "animationWorklets": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "name": { "type": "string" },
+                            "url": { "type": "string", "format": "uri" },
+                            "timeline": { "type": "string" },
+                            "fallback": {
+                              "type": "object",
+                              "properties": {
+                                "animation": { "type": "string" },
+                                "transition": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["name", "url"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "layoutWorklets": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                          "type": "object",
+                          "properties": {
+                            "name": { "type": "string" },
+                            "url": { "type": "string", "format": "uri" },
+                            "fallback": {
+                              "type": "object",
+                              "properties": {
+                                "display": { "type": "string" },
+                                "position": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["name", "url"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "enhanced": {
+          "type": "object",
+          "description": "Enhanced modern CSS features tokens",
+          "properties": {
+            "containerQueries": {
+              "type": "object",
+              "properties": {
+                "styleQueries": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "property": { "type": "string" },
+                        "value": { "type": "string" },
+                        "operator": {
+                          "type": "string",
+                          "enum": ["=", ">", "<", ">=", "<="]
+                        },
+                        "styles": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z-]+$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        "fallback": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z-]+$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["property", "value", "styles"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "namedContainers": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "name": { "type": "string" },
+                        "element": { "type": "string" },
+                        "type": {
+                          "type": "string",
+                          "enum": ["size", "style", "both"]
+                        },
+                        "config": {
+                          "type": "object",
+                          "properties": {
+                            "containment": {
+                              "type": "string",
+                              "enum": ["layout", "style", "paint", "size", "strict", "content"]
+                            },
+                            "containerType": {
+                              "type": "string",
+                              "enum": ["normal", "size", "inline-size"]
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["name"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "responsiveBreakpoints": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "containerName": { "type": "string" },
+                        "condition": { "type": "string" },
+                        "styles": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z-]+$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["containerName", "condition", "styles"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "containerVariants": {
+              "type": "object",
+              "properties": {
+                "variants": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "containerName": { "type": "string" },
+                        "conditions": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "enum": ["size", "style"]
+                              },
+                              "property": { "type": "string" },
+                              "value": { "type": "string" },
+                              "operator": {
+                                "type": "string",
+                                "enum": ["=", ">", "<", ">=", "<="]
+                              }
+                            },
+                            "required": ["type", "value"],
+                            "additionalProperties": false
+                          }
+                        },
+                        "styles": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z-]+$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        "priority": { "type": "number" }
+                      },
+                      "required": ["containerName", "conditions", "styles"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "layerInheritance": {
+              "type": "object",
+              "properties": {
+                "layers": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "parent": { "type": "string" },
+                        "children": {
+                          "type": "array",
+                          "items": { "type": "string" }
+                        },
+                        "inheritanceRules": {
+                          "type": "object",
+                          "properties": {
+                            "properties": {
+                              "type": "array",
+                              "items": { "type": "string" }
+                            },
+                            "selectors": {
+                              "type": "array",
+                              "items": { "type": "string" }
+                            },
+                            "cascade": {
+                              "type": "string",
+                              "enum": ["inherit", "override", "merge"]
+                            }
+                          },
+                          "additionalProperties": false
+                        },
+                        "priority": { "type": "number" }
+                      },
+                      "required": ["inheritanceRules"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "globalOrder": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "conflictResolution": {
+                  "type": "object",
+                  "properties": {
+                    "strategy": {
+                      "type": "string",
+                      "enum": ["specificity", "order", "importance", "custom"]
+                    }
+                  },
+                  "required": ["strategy"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["layers", "globalOrder", "conflictResolution"],
+              "additionalProperties": false
+            },
+            "writingMode": {
+              "type": "object",
+              "properties": {
+                "detection": {
+                  "type": "object",
+                  "properties": {
+                    "automatic": { "type": "boolean" },
+                    "fallbackMode": {
+                      "type": "string",
+                      "enum": ["ltr", "rtl"]
+                    },
+                    "localeMapping": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-z]{2}(-[A-Z]{2})?$": {
+                          "type": "string",
+                          "enum": ["ltr", "rtl"]
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    "elementDetection": { "type": "boolean" }
+                  },
+                  "required": ["automatic", "fallbackMode"],
+                  "additionalProperties": false
+                },
+                "adaptation": {
+                  "type": "object",
+                  "properties": {
+                    "generateFallbacks": { "type": "boolean" },
+                    "preserveLogical": { "type": "boolean" },
+                    "fallbackStrategy": {
+                      "type": "string",
+                      "enum": ["physical", "transform", "both"]
+                    }
+                  },
+                  "required": ["generateFallbacks", "preserveLogical", "fallbackStrategy"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["detection", "adaptation"],
+              "additionalProperties": false
+            },
+            "directionalFallbacks": {
+              "type": "object",
+              "properties": {
+                "fallbacks": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z-]+$": {
+                      "type": "object",
+                      "properties": {
+                        "ltr": { "type": "string" },
+                        "rtl": { "type": "string" },
+                        "physical": { "type": "string" }
+                      },
+                      "required": ["ltr", "rtl"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "generation": {
+                  "type": "object",
+                  "properties": {
+                    "automatic": { "type": "boolean" },
+                    "customMappings": {
+                      "type": "object",
+                      "patternProperties": {
+                        "^[a-zA-Z-]+$": {
+                          "type": "object",
+                          "properties": {
+                            "ltr": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^.+$": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            },
+                            "rtl": {
+                              "type": "object",
+                              "patternProperties": {
+                                "^.+$": { "type": "string" }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["ltr", "rtl"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": ["automatic"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["fallbacks", "generation"],
+              "additionalProperties": false
+            },
+            "internationalTypography": {
+              "type": "object",
+              "properties": {
+                "locales": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-z]{2}(-[A-Z]{2})?$": {
+                      "type": "object",
+                      "properties": {
+                        "fontFamily": {
+                          "type": "array",
+                          "items": { "type": "string" }
+                        },
+                        "fontSize": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z][a-zA-Z0-9-]*$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        "lineHeight": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z][a-zA-Z0-9-]*$": { "type": "number" }
+                          },
+                          "additionalProperties": false
+                        },
+                        "letterSpacing": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z][a-zA-Z0-9-]*$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        "wordSpacing": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^[a-zA-Z][a-zA-Z0-9-]*$": { "type": "string" }
+                          },
+                          "additionalProperties": false
+                        },
+                        "textAlign": {
+                          "type": "string",
+                          "enum": ["start", "end", "left", "right", "center"]
+                        },
+                        "writingMode": {
+                          "type": "string",
+                          "enum": ["horizontal-tb", "vertical-rl", "vertical-lr"]
+                        }
+                      },
+                      "required": ["fontFamily", "fontSize", "lineHeight"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "fallbackChains": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-z]+$": {
+                      "type": "array",
+                      "items": { "type": "string" }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": ["locales"],
+              "additionalProperties": false
+            },
+            "colorHarmony": {
+              "type": "object",
+              "properties": {
+                "harmonies": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": ["complementary", "triadic", "analogous", "monochromatic", "tetradic", "split-complementary"]
+                        },
+                        "baseColor": { "type": "string" },
+                        "count": { "type": "number" },
+                        "saturationRange": {
+                          "type": "array",
+                          "items": { "type": "number" },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "lightnessRange": {
+                          "type": "array",
+                          "items": { "type": "number" },
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "hueShift": { "type": "number" }
+                      },
+                      "required": ["type", "baseColor"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "palettes": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "colors": {
+                          "type": "array",
+                          "items": { "type": "string" }
+                        },
+                        "harmony": { "type": "string" },
+                        "accessibility": {
+                          "type": "object",
+                          "properties": {
+                            "wcagLevel": {
+                              "type": "string",
+                              "enum": ["AA", "AAA"]
+                            },
+                            "contrastRequirements": {
+                              "type": "object",
+                              "properties": {
+                                "normal": { "type": "number" },
+                                "large": { "type": "number" },
+                                "enhanced": { "type": "number" }
+                              },
+                              "required": ["normal", "large"],
+                              "additionalProperties": false
+                            },
+                            "colorBlindnessSupport": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "enum": ["protanopia", "deuteranopia", "tritanopia", "achromatopsia"]
+                              }
+                            },
+                            "validation": {
+                              "type": "object",
+                              "properties": {
+                                "enforceContrast": { "type": "boolean" },
+                                "suggestAlternatives": { "type": "boolean" },
+                                "generateHighContrast": { "type": "boolean" }
+                              },
+                              "required": ["enforceContrast", "suggestAlternatives", "generateHighContrast"],
+                              "additionalProperties": false
+                            }
+                          },
+                          "required": ["wcagLevel", "contrastRequirements", "colorBlindnessSupport", "validation"],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["colors", "harmony", "accessibility"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "containerAwareGrids": {
+              "type": "object",
+              "properties": {
+                "grids": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "containerName": { "type": "string" },
+                        "baseGrid": {
+                          "type": "object",
+                          "properties": {
+                            "columns": { "type": "string" },
+                            "rows": { "type": "string" },
+                            "gap": { "type": "string" },
+                            "areas": {
+                              "type": "array",
+                              "items": { "type": "string" }
+                            }
+                          },
+                          "required": ["columns"],
+                          "additionalProperties": false
+                        },
+                        "containerQueries": {
+                          "type": "object",
+                          "patternProperties": {
+                            "^.+$": {
+                              "type": "object",
+                              "properties": {
+                                "columns": { "type": "string" },
+                                "rows": { "type": "string" },
+                                "gap": { "type": "string" },
+                                "areas": {
+                                  "type": "array",
+                                  "items": { "type": "string" }
+                                }
+                              },
+                              "additionalProperties": false
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": ["containerName", "baseGrid"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "subgrids": {
+                  "type": "object",
+                  "patternProperties": {
+                    "^[a-zA-Z][a-zA-Z0-9-]*$": {
+                      "type": "object",
+                      "properties": {
+                        "parentGrid": { "type": "string" },
+                        "gridArea": { "type": "string" },
+                        "columns": { "type": "string" },
+                        "rows": { "type": "string" },
+                        "gap": { "type": "string" }
+                      },
+                      "required": ["parentGrid", "gridArea"],
+                      "additionalProperties": false
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "gridDebugging": {
+              "type": "object",
+              "properties": {
+                "debugging": {
+                  "type": "object",
+                  "properties": {
+                    "enabled": { "type": "boolean" },
+                    "showGridLines": { "type": "boolean" },
+                    "showGridNumbers": { "type": "boolean" },
+                    "showGridAreas": { "type": "boolean" },
+                    "highlightOverflows": { "type": "boolean" },
+                    "colorScheme": {
+                      "type": "string",
+                      "enum": ["light", "dark", "auto"]
+                    }
+                  },
+                  "required": ["enabled"],
+                  "additionalProperties": false
+                },
+                "visualization": {
+                  "type": "object",
+                  "properties": {
+                    "gridLineColor": { "type": "string" },
+                    "gridNumberColor": { "type": "string" },
+                    "gridAreaColor": { "type": "string" },
+                    "overflowColor": { "type": "string" },
+                    "opacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": ["gridLineColor", "gridNumberColor", "gridAreaColor", "overflowColor", "opacity"],
+                  "additionalProperties": false
+                }
+              },
+              "required": ["debugging", "visualization"],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": ["metadata", "tokens"],
+  "additionalProperties": false
+}

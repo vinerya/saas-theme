@@ -1,0 +1,490 @@
+{
+  "$schema": "../../schemas/theme.schema.json",
+  "metadata": {
+    "name": "Advanced CSS Demo Theme",
+    "version": "1.0.0",
+    "tenant": "advanced-demo",
+    "description": "Demonstration theme showcasing advanced CSS features including anchor positioning, view transitions, CSS nesting, and Houdini worklets",
+    "author": "SaaS Theme Toolkit"
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#007bff",
+      "secondary": "#6c757d",
+      "success": "#28a745",
+      "danger": "#dc3545",
+      "warning": "#ffc107",
+      "info": "#17a2b8",
+      "light": "#f8f9fa",
+      "dark": "#343a40",
+      "background": "#ffffff",
+      "surface": "#f8f9fa",
+      "text": "#212529",
+      "textMuted": "#6c757d"
+    },
+    "typography": {
+      "fontFamily": {
+        "sans": ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        "mono": ["JetBrains Mono", "Consolas", "Monaco", "monospace"]
+      },
+      "fontSize": {
+        "xs": "0.75rem",
+        "sm": "0.875rem",
+        "base": "1rem",
+        "lg": "1.125rem",
+        "xl": "1.25rem",
+        "2xl": "1.5rem",
+        "3xl": "1.875rem",
+        "4xl": "2.25rem"
+      },
+      "fontWeight": {
+        "normal": 400,
+        "medium": 500,
+        "semibold": 600,
+        "bold": 700
+      },
+      "lineHeight": {
+        "tight": 1.25,
+        "normal": 1.5,
+        "relaxed": 1.75
+      }
+    },
+    "spacing": {
+      "xs": "0.25rem",
+      "sm": "0.5rem",
+      "md": "1rem",
+      "lg": "1.5rem",
+      "xl": "2rem",
+      "2xl": "3rem",
+      "3xl": "4rem"
+    },
+    "borderRadius": {
+      "sm": "0.25rem",
+      "md": "0.375rem",
+      "lg": "0.5rem",
+      "xl": "0.75rem",
+      "2xl": "1rem",
+      "full": "9999px"
+    },
+    "shadows": {
+      "sm": "0 1px 2px 0 rgba(0, 0, 0, 0.05)",
+      "md": "0 4px 6px -1px rgba(0, 0, 0, 0.1)",
+      "lg": "0 10px 15px -3px rgba(0, 0, 0, 0.1)",
+      "xl": "0 20px 25px -5px rgba(0, 0, 0, 0.1)"
+    },
+    "modern": {
+      "grid": {
+        "templates": {
+          "dashboard": "auto 1fr auto",
+          "sidebar": "250px 1fr",
+          "cards": "repeat(auto-fit, minmax(300px, 1fr))"
+        },
+        "areas": {
+          "layout": "\"header header\" \"sidebar main\" \"footer footer\"",
+          "card": "\"image\" \"content\" \"actions\""
+        },
+        "gaps": {
+          "sm": "0.5rem",
+          "md": "1rem",
+          "lg": "1.5rem",
+          "responsive": "clamp(0.5rem, 2vw, 2rem)"
+        },
+        "autoFit": {
+          "cards": "repeat(auto-fit, minmax(300px, 1fr))",
+          "gallery": "repeat(auto-fit, minmax(250px, 1fr))"
+        }
+      },
+      "containerQueries": {
+        "containers": {
+          "card": {
+            "type": "inline-size",
+            "name": "card"
+          },
+          "sidebar": {
+            "type": "inline-size",
+            "name": "sidebar"
+          }
+        },
+        "queries": {
+          "cardSmall": {
+            "condition": "(max-width: 300px)",
+            "styles": {
+              "padding": "0.5rem",
+              "font-size": "0.875rem"
+            }
+          },
+          "cardLarge": {
+            "condition": "(min-width: 400px)",
+            "styles": {
+              "padding": "1.5rem",
+              "font-size": "1.125rem"
+            }
+          }
+        }
+      },
+      "layers": {
+        "order": ["reset", "base", "components", "utilities", "overrides"],
+        "definitions": {
+          "base": {
+            "styles": {
+              "body": {
+                "font-family": "var(--font-family-sans)",
+                "line-height": "var(--line-height-normal)",
+                "color": "var(--color-text)"
+              }
+            }
+          },
+          "components": {
+            "styles": {
+              ".btn": {
+                "padding": "var(--spacing-sm) var(--spacing-md)",
+                "border-radius": "var(--border-radius-md)",
+                "font-weight": "var(--font-weight-medium)"
+              }
+            }
+          }
+        }
+      },
+      "logicalProperties": {
+        "inlineSize": {
+          "container": "clamp(320px, 90vw, 1200px)",
+          "sidebar": "250px",
+          "content": "100%"
+        },
+        "marginInline": {
+          "auto": "auto",
+          "sm": "0.5rem",
+          "md": "1rem"
+        },
+        "paddingInline": {
+          "sm": "0.5rem",
+          "md": "1rem",
+          "lg": "1.5rem"
+        }
+      },
+      "colorFunctions": {
+        "oklch": {
+          "primary": "oklch(0.7 0.15 200)",
+          "secondary": "oklch(0.6 0.05 240)",
+          "accent": "oklch(0.8 0.2 120)"
+        },
+        "colorMix": {
+          "primaryLight": "color-mix(in oklch, var(--color-primary) 80%, white)",
+          "primaryDark": "color-mix(in oklch, var(--color-primary) 80%, black)",
+          "surfaceHover": "color-mix(in srgb, var(--color-surface) 95%, var(--color-primary))"
+        }
+      },
+      "advanced": {
+        "anchorPositioning": {
+          "anchors": {
+            "tooltip": {
+              "name": "tooltip-anchor",
+              "element": ".tooltip-trigger",
+              "fallback": {
+                "position": "absolute",
+                "top": "100%",
+                "left": "50%"
+              }
+            },
+            "dropdown": {
+              "name": "dropdown-anchor",
+              "element": ".dropdown-trigger",
+              "fallback": {
+                "position": "absolute",
+                "top": "100%",
+                "right": "0"
+              }
+            }
+          },
+          "positions": {
+            "tooltipBottom": {
+              "anchor": "tooltip",
+              "positionAnchor": "tooltip-anchor",
+              "insetArea": "bottom",
+              "fallbackStrategy": "flip"
+            },
+            "dropdownRight": {
+              "anchor": "dropdown",
+              "positionAnchor": "dropdown-anchor",
+              "insetArea": "bottom right",
+              "fallbackStrategy": "shift"
+            }
+          }
+        },
+        "viewTransitions": {
+          "transitions": {
+            "themeSwitch": {
+              "duration": "0.3s",
+              "easing": "ease-in-out",
+              "viewTransitionName": "theme-switch",
+              "oldImage": {
+                "animation": "fade-out 0.15s ease-out"
+              },
+              "newImage": {
+                "animation": "fade-in 0.15s 0.15s ease-in both"
+              }
+            },
+            "pageTransition": {
+              "duration": "0.5s",
+              "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+              "viewTransitionName": "page-transition",
+              "group": {
+                "animation": "slide-in 0.5s ease-out",
+                "isolate": true
+              }
+            }
+          },
+          "animations": {
+            "fadeOut": {
+              "keyframes": {
+                "from": {
+                  "opacity": "1"
+                },
+                "to": {
+                  "opacity": "0"
+                }
+              },
+              "duration": "0.15s",
+              "easing": "ease-out"
+            },
+            "fadeIn": {
+              "keyframes": {
+                "from": {
+                  "opacity": "0"
+                },
+                "to": {
+                  "opacity": "1"
+                }
+              },
+              "duration": "0.15s",
+              "easing": "ease-in",
+              "fillMode": "both"
+            },
+            "slideIn": {
+              "keyframes": {
+                "from": {
+                  "transform": "translateX(100%)"
+                },
+                "to": {
+                  "transform": "translateX(0)"
+                }
+              },
+              "duration": "0.5s",
+              "easing": "ease-out"
+            }
+          },
+          "fallbacks": {
+            "themeSwitch": {
+              "property": "opacity",
+              "duration": "0.3s",
+              "easing": "ease-in-out"
+            },
+            "pageTransition": {
+              "property": "transform",
+              "duration": "0.5s",
+              "easing": "cubic-bezier(0.4, 0, 0.2, 1)"
+            }
+          }
+        },
+        "cssNesting": {
+          "rules": {
+            "button": {
+              "selector": ".btn",
+              "nested": {
+                "background": "var(--color-primary)",
+                "color": "white",
+                "border": "none",
+                "padding": "var(--spacing-sm) var(--spacing-md)",
+                "&:hover": {
+                  "background": "var(--color-primary-dark)",
+                  "transform": "translateY(-1px)"
+                },
+                "&:active": {
+                  "transform": "translateY(0)"
+                },
+                "&.btn-secondary": {
+                  "background": "var(--color-secondary)",
+                  "&:hover": {
+                    "background": "var(--color-secondary-dark)"
+                  }
+                }
+              },
+              "fallback": {
+                ".btn": {
+                  "background": "var(--color-primary)",
+                  "color": "white",
+                  "border": "none",
+                  "padding": "var(--spacing-sm) var(--spacing-md)"
+                },
+                ".btn:hover": {
+                  "background": "var(--color-primary-dark)",
+                  "transform": "translateY(-1px)"
+                },
+                ".btn:active": {
+                  "transform": "translateY(0)"
+                },
+                ".btn.btn-secondary": {
+                  "background": "var(--color-secondary)"
+                },
+                ".btn.btn-secondary:hover": {
+                  "background": "var(--color-secondary-dark)"
+                }
+              }
+            },
+            "card": {
+              "selector": ".card",
+              "nested": {
+                "background": "var(--color-surface)",
+                "border-radius": "var(--border-radius-lg)",
+                "box-shadow": "var(--shadow-md)",
+                "padding": "var(--spacing-lg)",
+                "& .card-header": {
+                  "margin-bottom": "var(--spacing-md)",
+                  "font-weight": "var(--font-weight-semibold)"
+                },
+                "& .card-content": {
+                  "color": "var(--color-text-muted)"
+                },
+                "&:hover": {
+                  "box-shadow": "var(--shadow-lg)",
+                  "transform": "translateY(-2px)"
+                }
+              }
+            }
+          },
+          "mediaQueries": {
+            "responsive": {
+              "condition": "(max-width: 768px)",
+              "nested": {
+                ".container": {
+                  "padding": "var(--spacing-sm)",
+                  "max-width": "100%"
+                },
+                ".grid": {
+                  "grid-template-columns": "1fr"
+                }
+              }
+            }
+          }
+        },
+        "houdiniWorklets": {
+          "paintWorklets": {
+            "gradientBorder": {
+              "name": "gradient-border",
+              "url": "/worklets/gradient-border.js",
+              "properties": {
+                "--gradient-colors": {
+                  "syntax": "<color>#",
+                  "initialValue": "#007bff, #28a745"
+                },
+                "--border-width": {
+                  "syntax": "<length>",
+                  "initialValue": "2px"
+                }
+              },
+              "fallback": {
+                "background": "linear-gradient(45deg, #007bff, #28a745)",
+                "backgroundImage": "linear-gradient(45deg, var(--color-primary), var(--color-success))"
+              }
+            },
+            "noiseTexture": {
+              "name": "noise-texture",
+              "url": "/worklets/noise-texture.js",
+              "properties": {
+                "--noise-intensity": {
+                  "syntax": "<number>",
+                  "initialValue": "0.1"
+                },
+                "--noise-scale": {
+                  "syntax": "<number>",
+                  "initialValue": "50"
+                }
+              },
+              "fallback": {
+                "background": "rgba(0, 0, 0, 0.05)"
+              }
+            }
+          },
+          "animationWorklets": {
+            "parallaxScroll": {
+              "name": "parallax-scroll",
+              "url": "/worklets/parallax-scroll.js",
+              "timeline": "scroll()",
+              "fallback": {
+                "animation": "parallax-fallback 1s linear infinite"
+              }
+            }
+          },
+          "layoutWorklets": {
+            "masonryLayout": {
+              "name": "masonry",
+              "url": "/worklets/masonry-layout.js",
+              "fallback": {
+                "display": "grid",
+                "position": "relative"
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "button": {
+        "variants": {
+          "primary": {
+            "background": "var(--color-primary)",
+            "color": "white",
+            "border": "none",
+            "borderRadius": "var(--border-radius-md)",
+            "padding": "var(--spacing-sm) var(--spacing-md)",
+            "fontWeight": "var(--font-weight-medium)",
+            "transition": "all 0.2s ease"
+          },
+          "secondary": {
+            "background": "var(--color-secondary)",
+            "color": "white",
+            "border": "none",
+            "borderRadius": "var(--border-radius-md)",
+            "padding": "var(--spacing-sm) var(--spacing-md)",
+            "fontWeight": "var(--font-weight-medium)",
+            "transition": "all 0.2s ease"
+          },
+          "outline": {
+            "background": "transparent",
+            "color": "var(--color-primary)",
+            "border": "1px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-md)",
+            "padding": "var(--spacing-sm) var(--spacing-md)",
+            "fontWeight": "var(--font-weight-medium)",
+            "transition": "all 0.2s ease"
+          }
+        }
+      },
+      "card": {
+        "variants": {
+          "default": {
+            "background": "var(--color-surface)",
+            "border": "1px solid var(--color-light)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "boxShadow": "var(--shadow-sm)"
+          },
+          "elevated": {
+            "background": "var(--color-surface)",
+            "border": "none",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "boxShadow": "var(--shadow-lg)"
+          },
+          "glass": {
+            "background": "rgba(255, 255, 255, 0.1)",
+            "border": "1px solid rgba(255, 255, 255, 0.2)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "backdropFilter": "blur(10px)"
+          }
+        }
+      }
+    }
+  }
+}

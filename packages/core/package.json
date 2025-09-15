@@ -1,0 +1,43 @@
+{
+  "name": "saas-theme-core",
+  "version": "1.0.2",
+  "description": "Core theming engine for multi-tenant SaaS applications",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "schemas",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0",
+    "ajv-formats": "^2.1.1",
+    "chroma-js": "^2.4.2",
+    "fast-glob": "^3.3.0",
+    "fs-extra": "^11.1.1"
+  },
+  "devDependencies": {
+    "@types/chroma-js": "^2.4.0",
+    "@types/fs-extra": "^11.0.1"
+  },
+  "keywords": [
+    "theming",
+    "design-tokens",
+    "css-variables",
+    "accessibility",
+    "multi-tenant"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vinerya/saas-theme.git",
+    "directory": "packages/core"
+  }
+}

@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Features Demo - SaaS Theme Toolkit</title>
+    <style>
+        /* Generated CSS from advanced-theme.json would be injected here */
+        :root {
+            /* Colors */
+            --color-primary: #007bff;
+            --color-secondary: #6c757d;
+            --color-success: #28a745;
+            --color-danger: #dc3545;
+            --color-warning: #ffc107;
+            --color-info: #17a2b8;
+            --color-light: #f8f9fa;
+            --color-dark: #343a40;
+            --color-background: #ffffff;
+            --color-surface: #f8f9fa;
+            --color-text: #212529;
+            --color-text-muted: #6c757d;
+
+            /* Typography */
+            --font-family-sans: Inter, system-ui, -apple-system, sans-serif;
+            --font-family-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
+            --font-size-xs: 0.75rem;
+            --font-size-sm: 0.875rem;
+            --font-size-base: 1rem;
+            --font-size-lg: 1.125rem;
+            --font-size-xl: 1.25rem;
+            --font-size-2xl: 1.5rem;
+            --font-size-3xl: 1.875rem;
+            --font-size-4xl: 2.25rem;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --line-height-tight: 1.25;
+            --line-height-normal: 1.5;
+            --line-height-relaxed: 1.75;
+
+            /* Spacing */
+            --spacing-xs: 0.25rem;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 1.5rem;
+            --spacing-xl: 2rem;
+            --spacing-2xl: 3rem;
+            --spacing-3xl: 4rem;
+
+            /* Border Radius */
+            --border-radius-sm: 0.25rem;
+            --border-radius-md: 0.375rem;
+            --border-radius-lg: 0.5rem;
+            --border-radius-xl: 0.75rem;
+            --border-radius-2xl: 1rem;
+            --border-radius-full: 9999px;
+
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+
+            /* Modern CSS Features */
+            --grid-template-dashboard: auto 1fr auto;
+            --grid-template-sidebar: 250px 1fr;
+            --grid-template-cards: repeat(auto-fit, minmax(300px, 1fr));
+            --grid-gap-responsive: clamp(0.5rem, 2vw, 2rem);
+
+            /* Advanced CSS Features */
+            --color-oklch-primary: oklch(0.7 0.15 200);
+            --color-oklch-secondary: oklch(0.6 0.05 240);
+            --color-oklch-accent: oklch(0.8 0.2 120);
+            --color-mix-primary-light: color-mix(in oklch, var(--color-primary) 80%, white);
+            --color-mix-primary-dark: color-mix(in oklch, var(--color-primary) 80%, black);
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            line-height: var(--line-height-normal);
+            color: var(--color-text);
+            background: var(--color-background);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Layout Grid */
+        .layout {
+            display: grid;
+            grid-template: var(--grid-template-dashboard);
+            grid-template-areas: "header" "main" "footer";
+            min-height: 100vh;
+        }
+
+        .header {
+            grid-area: header;
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-bottom: 1px solid var(--color-light);
+        }
+
+        .main {
+            grid-area: main;
+            padding: var(--spacing-lg);
+        }
+
+        .footer {
+            grid-area: footer;
+            background: var(--color-surface);
+            padding: var(--spacing-md);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: var(--font-size-sm);
+        }
+
+        /* Container Queries Demo */
+        .container-query-demo {
+            container-type: inline-size;
+            container-name: demo;
+            border: 2px solid var(--color-primary);
+            border-radius: var(--border-radius-lg);
+            padding: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+            resize: horizontal;
+            overflow: auto;
+            min-width: 200px;
+            max-width: 100%;
+        }
+
+        @container demo (max-width: 300px) {
+            .container-content {
+                font-size: var(--font-size-sm);
+                padding: var(--spacing-sm);
+            }
+            .container-content h3 {
+                font-size: var(--font-size-lg);
+            }
+        }
+
+        @container demo (min-width: 400px) {
+            .container-content {
+                font-size: var(--font-size-lg);
+                padding: var(--spacing-lg);
+            }
+            .container-content h3 {
+                font-size: var(--font-size-2xl);
+            }
+        }
+
+        /* CSS Nesting Demo */
+        .btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: var(--spacing-xs);
+
+            &:hover {
+                background: var(--color-mix-primary-dark);
+                transform: translateY(-1px);
+            }
+
+            &:active {
+                transform: translateY(0);
+            }
+
+            &.btn-secondary {
+                background: var(--color-secondary);
+
+                &:hover {
+                    background: color-mix(in srgb, var(--color-secondary) 80%, black);
+                }
+            }
+
+            &.btn-outline {
+                background: transparent;
+                color: var(--color-primary);
+                border: 1px solid var(--color-primary);
+
+                &:hover {
+                    background: var(--color-primary);
+                    color: white;
+                }
+            }
+        }
+
+        /* Card Component with Nesting */
+        .card {
+            background: var(--color-surface);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            padding: var(--spacing-lg);
+            margin: var(--spacing-md) 0;
+            transition: all 0.3s ease;
+
+            & .card-header {
+                margin-bottom: var(--spacing-md);
+                font-weight: var(--font-weight-semibold);
+                font-size: var(--font-size-lg);
+            }
+
+            & .card-content {
+                color: var(--color-text-muted);
+                line-height: var(--line-height-relaxed);
+            }
+
+            &:hover {
+                box-shadow: var(--shadow-lg);
+                transform: translateY(-2px);
+            }
+
+            &.card-glass {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                backdrop-filter: blur(10px);
+            }
+        }
+
+        /* Grid Layout Demo */
+        .grid-demo {
+            display: grid;
+            grid-template-columns: var(--grid-template-cards);
+            gap: var(--grid-gap-responsive);
+            margin: var(--spacing-lg) 0;
+        }
+
+        /* Anchor Positioning Demo */
+        .tooltip-trigger {
+            anchor-name: --tooltip-anchor;
+            background: var(--color-info);
+            color: white;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            border: none;
+            cursor: pointer;
+            margin: var(--spacing-md);
+        }
+
+        .tooltip {
+            position: absolute;
+            position-anchor: --tooltip-anchor;
+            inset-area: bottom;
+            background: var(--color-dark);
+            color: white;
+            padding: var(--spacing-sm);
+            border-radius: var(--border-radius-sm);
+            font-size: var(--font-size-sm);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+
+            /* Fallback for browsers without anchor positioning */
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            margin-top: var(--spacing-xs);
+        }
+
+        .tooltip-trigger:hover + .tooltip {
+            opacity: 1;
+        }
+
+        /* View Transitions Demo */
+        .theme-switcher {
+            view-transition-name: theme-switch;
+            background: var(--color-warning);
+            color: var(--color-dark);
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            cursor: pointer;
+            font-weight: var(--font-weight-medium);
+        }
+
+        /* Gaming Theme Styles */
+        [data-theme="gaming"] {
+            --color-background: #0a0a0a;
+            --color-surface: #1a1a2e;
+            --color-primary: #00ff88;
+            --color-secondary: #ff0080;
+            --color-text: #ffffff;
+            --color-text-muted: #88ffaa;
+            --color-accent: #ff6b35;
+            --font-family-sans: 'Orbitron', 'Courier New', monospace;
+            --font-weight-normal: 500;
+            --font-weight-medium: 600;
+            --font-weight-semibold: 700;
+            --font-weight-bold: 800;
+            background: radial-gradient(circle at 20% 50%, #1a1a2e 0%, #0a0a0a 50%);
+        }
+
+        [data-theme="gaming"] .card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid #00ff88;
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        [data-theme="gaming"] .btn {
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Luxury Theme Styles */
+        [data-theme="luxury"] {
+            --color-background: #1a1612;
+            --color-surface: #2d2a24;
+            --color-primary: #d4af37;
+            --color-secondary: #8b7355;
+            --color-text: #f5f5dc;
+            --color-text-muted: #c9b037;
+            --color-accent: #ffd700;
+            --font-family-sans: 'Playfair Display', 'Times New Roman', serif;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --line-height-normal: 1.6;
+            --line-height-relaxed: 1.8;
+            background: linear-gradient(135deg, #1a1612 0%, #2d2a24 100%);
+        }
+
+        [data-theme="luxury"] .card {
+            background: linear-gradient(135deg, #2d2a24 0%, #3d3528 100%);
+            border: 1px solid #d4af37;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.3);
+        }
+
+        [data-theme="luxury"] .btn {
+            background: linear-gradient(45deg, #d4af37, #ffd700);
+            color: #1a1612;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* Futuristic Theme Styles */
+        [data-theme="futuristic"] {
+            --color-background: #0d1117;
+            --color-surface: #161b22;
+            --color-primary: #00d4ff;
+            --color-secondary: #7c3aed;
+            --color-text: #e6edf3;
+            --color-text-muted: #7dd3fc;
+            --color-accent: #f0abfc;
+            --font-family-sans: 'Space Mono', 'SF Mono', monospace;
+            --font-weight-normal: 400;
+            --font-weight-medium: 500;
+            --font-weight-semibold: 600;
+            --font-weight-bold: 700;
+            --line-height-tight: 1.2;
+            --line-height-normal: 1.4;
+            --letter-spacing: 0.05em;
+            background: radial-gradient(ellipse at center, #161b22 0%, #0d1117 70%);
+        }
+
+        [data-theme="futuristic"] .card {
+            background: linear-gradient(135deg, #161b22 0%, #21262d 100%);
+            border: 1px solid #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        [data-theme="futuristic"] .btn {
+            background: linear-gradient(45deg, #00d4ff, #7c3aed);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            border-radius: 0;
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+        }
+
+        /* Minimalist Theme Styles */
+        [data-theme="minimalist"] {
+            --color-background: #fefefe;
+            --color-surface: #ffffff;
+            --color-primary: #2563eb;
+            --color-secondary: #64748b;
+            --color-text: #0f172a;
+            --color-text-muted: #64748b;
+            --color-accent: #3b82f6;
+            --font-family-sans: 'Inter', 'Helvetica Neue', sans-serif;
+            --font-weight-normal: 300;
+            --font-weight-medium: 400;
+            --font-weight-semibold: 500;
+            --font-weight-bold: 600;
+            --line-height-normal: 1.6;
+            --line-height-relaxed: 1.8;
+            background: #fefefe;
+        }
+
+        [data-theme="minimalist"] .card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="minimalist"] .btn {
+            background: #2563eb;
+            border-radius: 2px;
+            font-weight: 500;
+            box-shadow: none;
+        }
+
+        [data-theme="minimalist"] .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* View Transition Animations */
+        ::view-transition-old(theme-switch) {
+            animation: fade-out 0.15s ease-out;
+        }
+
+        ::view-transition-new(theme-switch) {
+            animation: fade-in 0.15s 0.15s ease-in both;
+        }
+
+        @keyframes fade-out {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        @keyframes fade-in {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Houdini Paint Worklet Demo */
+        .gradient-border {
+            background-image: paint(gradient-border);
+            --gradient-colors: #007bff, #28a745;
+            --border-width: 3px;
+            padding: var(--spacing-lg);
+            border-radius: var(--border-radius-lg);
+            color: white;
+            text-align: center;
+            margin: var(--spacing-lg) 0;
+
+            /* Fallback */
+            background: linear-gradient(45deg, var(--color-primary), var(--color-success));
+        }
+
+        /* Feature Support Indicators */
+        .feature-support {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .feature-indicator {
+            padding: var(--spacing-md);
+            border-radius: var(--border-radius-md);
+            text-align: center;
+            font-size: var(--font-size-sm);
+        }
+
+        .feature-supported {
+            background: color-mix(in srgb, var(--color-success) 20%, white);
+            border: 1px solid var(--color-success);
+            color: var(--color-success);
+        }
+
+        .feature-unsupported {
+            background: color-mix(in srgb, var(--color-danger) 20%, white);
+            border: 1px solid var(--color-danger);
+            color: var(--color-danger);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-demo {
+                grid-template-columns: 1fr;
+            }
+
+            .header, .main {
+                padding: var(--spacing-md);
+            }
+        }
+
+        /* Logical Properties Demo */
+        .logical-properties-demo {
+            inline-size: clamp(320px, 90vw, 600px);
+            margin-inline: auto;
+            padding-inline: var(--spacing-lg);
+            padding-block: var(--spacing-md);
+            border-inline: 2px solid var(--color-primary);
+            border-radius: var(--border-radius-lg);
+            background: var(--color-surface);
+        }
+
+        /* Color Functions Demo */
+        .color-functions-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-md);
+            margin: var(--spacing-lg) 0;
+        }
+
+        .color-swatch {
+            height: 100px;
+            border-radius: var(--border-radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: var(--font-weight-medium);
+            font-size: var(--font-size-sm);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+
+        .swatch-oklch-primary { background: var(--color-oklch-primary); }
+        .swatch-oklch-secondary { background: var(--color-oklch-secondary); }
+        .swatch-oklch-accent { background: var(--color-oklch-accent); }
+        .swatch-mix-light { background: var(--color-mix-primary-light); color: var(--color-dark); }
+        .swatch-mix-dark { background: var(--color-mix-primary-dark); }
+    </style>
+</head>
+<body>
+    <div class="layout">
+        <header class="header">
+            <h1>Advanced CSS Features Demo</h1>
+            <p>Showcasing cutting-edge CSS features with the SaaS Theme Toolkit</p>
+            <button class="theme-switcher" onclick="switchTheme()">Switch Theme</button>
+        </header>
+
+        <main class="main">
+            <!-- Feature Support Detection -->
+            <section>
+                <h2>Browser Feature Support</h2>
+                <div class="feature-support" id="feature-support">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Container Queries Demo -->
+            <section>
+                <h2>Container Queries</h2>
+                <p>Resize the container below to see responsive behavior based on container size:</p>
+                <div class="container-query-demo">
+                    <div class="container-content">
+                        <h3>Responsive Container</h3>
+                        <p>This content adapts based on the container's width, not the viewport. Drag the resize handle to see the magic!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CSS Nesting Demo -->
+            <section>
+                <h2>CSS Nesting</h2>
+                <p>Modern CSS nesting allows for more organized and maintainable stylesheets:</p>
+                <div>
+                    <button class="btn">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                </div>
+            </section>
+
+            <!-- Anchor Positioning Demo -->
+            <section>
+                <h2>CSS Anchor Positioning</h2>
+                <p>Hover over the buttons to see tooltips positioned using CSS anchor positioning:</p>
+                <div>
+                    <button class="tooltip-trigger">Hover for tooltip</button>
+                    <div class="tooltip">This tooltip uses anchor positioning!</div>
+
+                    <button class="tooltip-trigger">Another tooltip</button>
+                    <div class="tooltip">Positioned relative to its anchor</div>
+                </div>
+            </section>
+
+            <!-- Grid Layout Demo -->
+            <section>
+                <h2>Advanced Grid Layouts</h2>
+                <div class="grid-demo">
+                    <div class="card">
+                        <div class="card-header">Card 1</div>
+                        <div class="card-content">This card uses CSS Grid with auto-fit and minmax for responsive behavior without media queries.</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">Card 2</div>
+                        <div class="card-content">The grid automatically adjusts the number of columns based on available space.</div>
+                    </div>
+                    <div class="card card-glass">
+                        <div class="card-header">Glass Card</div>
+                        <div class="card-content">This card demonstrates glassmorphism effects with backdrop-filter.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Logical Properties Demo -->
+            <section>
+                <h2>Logical Properties</h2>
+                <div class="logical-properties-demo">
+                    <h3>Internationalization Ready</h3>
+                    <p>This container uses logical properties (inline-size, margin-inline, padding-block) that automatically adapt to different writing modes and text directions.</p>
+                </div>
+            </section>
+
+            <!-- Color Functions Demo -->
+            <section>
+                <h2>Modern Color Functions</h2>
+                <p>Advanced color spaces and mixing functions for better color management:</p>
+                <div class="color-functions-demo">
+                    <div class="color-swatch swatch-oklch-primary">OKLCH Primary</div>
+                    <div class="color-swatch swatch-oklch-secondary">OKLCH Secondary</div>
+                    <div class="color-swatch swatch-oklch-accent">OKLCH Accent</div>
+                    <div class="color-swatch swatch-mix-light">Color Mix Light</div>
+                    <div class="color-swatch swatch-mix-dark">Color Mix Dark</div>
+                </div>
+            </section>
+
+            <!-- Houdini Worklets Demo -->
+            <section>
+                <h2>CSS Houdini Worklets</h2>
+                <div class="gradient-border">
+                    <h3>Custom Paint Worklet</h3>
+                    <p>This element uses a custom CSS Paint Worklet for advanced visual effects. Falls back to regular gradients in unsupported browsers.</p>
+                </div>
+            </section>
+
+            <!-- View Transitions Demo -->
+            <section>
+                <h2>View Transitions API</h2>
+                <p>The theme switcher above uses the View Transitions API for smooth theme changes. Try switching themes to see the smooth transition effect!</p>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 SaaS Theme Toolkit - Advanced CSS Features Demo</p>
+        </footer>
+    </div>
+
+    <script>
+        // Feature Detection
+        function detectFeatureSupport() {
+            const features = {
+                'Container Queries': CSS.supports('container-type', 'inline-size'),
+                'CSS Nesting': CSS.supports('selector(&)', '&:hover'),
+                'Anchor Positioning': CSS.supports('anchor-name', '--test'),
+                'View Transitions': 'startViewTransition' in document,
+                'Color Functions': CSS.supports('color', 'oklch(0.7 0.15 200)'),
+                'Houdini Paint': 'paintWorklet' in CSS,
+                'Logical Properties': CSS.supports('margin-inline-start', '1rem')
+            };
+
+            const container = document.getElementById('feature-support');
+            container.innerHTML = '';
+
+            Object.entries(features).forEach(([feature, supported]) => {
+                const indicator = document.createElement('div');
+                indicator.className = `feature-indicator ${supported ? 'feature-supported' : 'feature-unsupported'}`;
+                indicator.innerHTML = `
+                    <strong>${feature}</strong><br>
+                    ${supported ? '✓ Supported' : '✗ Not Supported'}
+                `;
+                container.appendChild(indicator);
+            });
+        }
+
+        // Theme Switching with View Transitions
+        const themes = ['base', 'gaming', 'luxury', 'futuristic', 'minimalist'];
+        let currentThemeIndex = 0;
+
+        function switchTheme() {
+            currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+            const newTheme = themes[currentThemeIndex];
+
+            if (!document.startViewTransition) {
+                // Fallback for browsers without View Transitions API
+                applyTheme(newTheme);
+                return;
+            }
+
+            document.startViewTransition(() => {
+                applyTheme(newTheme);
+            });
+        }
+
+        function applyTheme(themeName) {
+            const root = document.documentElement;
+
+            // Remove any existing theme attribute
+            root.removeAttribute('data-theme');
+
+            // Apply new theme
+            if (themeName !== 'base') {
+                root.setAttribute('data-theme', themeName);
+            }
+
+            // Update button text
+            updateThemeButton(getThemeDisplayName(themeName));
+        }
+
+        function getThemeDisplayName(themeName) {
+            const names = {
+                'base': 'Base Theme',
+                'gaming': 'Gaming Theme',
+                'luxury': 'Luxury Theme',
+                'futuristic': 'Futuristic Theme',
+                'minimalist': 'Minimalist Theme'
+            };
+            return names[themeName] || themeName;
+        }
+
+        function updateThemeButton(themeName) {
+            const button = document.querySelector('.theme-switcher');
+            button.textContent = `Current: ${themeName} (Click to Switch)`;
+        }
+
+        // Register Houdini Worklets (if supported)
+        if ('paintWorklet' in CSS) {
+            // In a real implementation, these worklet files would exist
+            // CSS.paintWorklet.addModule('/worklets/gradient-border.js');
+            console.log('Paint Worklets supported - would load custom worklets');
+        }
+
+        // Initialize feature detection and theme button on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            detectFeatureSupport();
+            updateThemeButton('Base Theme');
+        });
+
+        // Add some interactive behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+
+            // Add click effects to buttons
+            const buttons = document.querySelectorAll('.btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

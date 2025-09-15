@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Switching Test</title>
+    <link id="theme-css" rel="stylesheet" href="./themes/modern-demo.css">
+    <style>
+        body {
+            font-family: var(--font-family-sans);
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: var(--line-height-normal);
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-switcher {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            background: var(--color-surface);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .theme-switcher select {
+            background: var(--color-background);
+            color: var(--color-text);
+            border: 1px solid var(--color-primary);
+            padding: 0.5rem;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .font-showcase {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .font-sample {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: var(--color-surface);
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--color-primary);
+        }
+
+        .sans-font {
+            font-family: var(--font-family-sans);
+        }
+
+        .serif-font {
+            font-family: var(--font-family-serif);
+        }
+
+        .mono-font {
+            font-family: var(--font-family-mono);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--color-text);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--color-text);
+        }
+
+        .current-theme {
+            background: var(--color-primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="theme-switcher">
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select" onchange="switchTheme(this.value)">
+            <option value="modern-demo">Modern Demo (Inter)</option>
+            <option value="minimal">Minimal (Inter)</option>
+            <option value="corporate">Corporate (Roboto)</option>
+            <option value="healthcare">Healthcare (Source Sans Pro)</option>
+            <option value="fintech">Fintech (Montserrat)</option>
+            <option value="glassmorphism">Glassmorphism (Inter)</option>
+            <option value="dark-mode">Dark Mode (Inter)</option>
+        </select>
+    </div>
+
+    <div class="font-showcase">
+        <div class="current-theme" id="current-theme">Current Theme: Modern Demo</div>
+
+        <h1>Font Switching Test</h1>
+        <p>This page demonstrates font switching between different themes. Each theme uses different Google Fonts that should load dynamically when you switch themes.</p>
+
+        <div class="font-sample">
+            <h3>Sans-Serif Font (Primary)</h3>
+            <div class="sans-font">
+                <p style="font-size: 1.5rem; font-weight: 300;">Light Weight: The quick brown fox jumps over the lazy dog</p>
+                <p style="font-size: 1.5rem; font-weight: 400;">Normal Weight: The quick brown fox jumps over the lazy dog</p>
+                <p style="font-size: 1.5rem; font-weight: 500;">Medium Weight: The quick brown fox jumps over the lazy dog</p>
+                <p style="font-size: 1.5rem; font-weight: 600;">Semibold Weight: The quick brown fox jumps over the lazy dog</p>
+                <p style="font-size: 1.5rem; font-weight: 700;">Bold Weight: The quick brown fox jumps over the lazy dog</p>
+            </div>
+        </div>
+
+        <div class="font-sample">
+            <h3>Serif Font (Headings)</h3>
+            <div class="serif-font">
+                <h1 style="font-size: 3rem;">Heading Level 1</h1>
+                <h2 style="font-size: 2.5rem;">Heading Level 2</h2>
+                <h3 style="font-size: 2rem;">Heading Level 3</h3>
+                <p style="font-size: 1.25rem;">This is serif body text that should change based on the theme.</p>
+            </div>
+        </div>
+
+        <div class="font-sample">
+            <h3>Monospace Font (Code)</h3>
+            <div class="mono-font">
+                <pre style="font-size: 1rem; background: #1a1a1a; color: #00ff00; padding: 1rem; border-radius: 0.25rem;">
+function switchTheme(themeId) {
+    const themeLink = document.getElementById('theme-css');
+    themeLink.href = `./themes/${themeId}.css`;
+    console.log(`Switched to: ${themeId}`);
+}
+                </pre>
+                <p style="font-size: 1rem;">Inline code: <code style="background: #f0f0f0; padding: 0.2rem 0.4rem; border-radius: 0.2rem;">const theme = 'fintech';</code></p>
+            </div>
+        </div>
+
+        <div class="font-sample">
+            <h3>Theme-Specific Information</h3>
+            <div id="theme-info">
+                <p><strong>Modern Demo Theme:</strong></p>
+                <ul>
+                    <li>Sans-serif: Inter (Google Fonts)</li>
+                    <li>Serif: Georgia (system font)</li>
+                    <li>Monospace: JetBrains Mono (Google Fonts)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const themes = {
+            'modern-demo': {
+                name: 'Modern Demo',
+                sans: 'Inter',
+                serif: 'Georgia',
+                mono: 'JetBrains Mono'
+            },
+            'minimal': {
+                name: 'Minimal',
+                sans: 'Inter',
+                serif: 'Georgia',
+                mono: 'JetBrains Mono'
+            },
+            'corporate': {
+                name: 'Corporate',
+                sans: 'Roboto',
+                serif: 'Georgia',
+                mono: 'Monaco'
+            },
+            'healthcare': {
+                name: 'Healthcare',
+                sans: 'Source Sans Pro',
+                serif: 'Source Serif Pro',
+                mono: 'Source Code Pro'
+            },
+            'fintech': {
+                name: 'Fintech',
+                sans: 'Montserrat',
+                serif: 'Playfair Display',
+                mono: 'Source Code Pro'
+            },
+            'glassmorphism': {
+                name: 'Glassmorphism',
+                sans: 'Inter',
+                serif: 'Georgia',
+                mono: 'JetBrains Mono'
+            },
+            'dark-mode': {
+                name: 'Dark Mode',
+                sans: 'Inter',
+                serif: 'Georgia',
+                mono: 'Fira Code'
+            }
+        };
+
+        function switchTheme(themeId) {
+            const themeLink = document.getElementById('theme-css');
+            themeLink.href = `./themes/${themeId}.css`;
+
+            // Update current theme display
+            const currentThemeEl = document.getElementById('current-theme');
+            currentThemeEl.textContent = `Current Theme: ${themes[themeId].name}`;
+
+            // Update theme info
+            const themeInfoEl = document.getElementById('theme-info');
+            themeInfoEl.innerHTML = `
+                <p><strong>${themes[themeId].name} Theme:</strong></p>
+                <ul>
+                    <li>Sans-serif: ${themes[themeId].sans} ${themes[themeId].sans.includes('Inter') || themes[themeId].sans.includes('Roboto') || themes[themeId].sans.includes('Source') || themes[themeId].sans.includes('Montserrat') ? '(Google Fonts)' : '(system font)'}</li>
+                    <li>Serif: ${themes[themeId].serif} ${themes[themeId].serif.includes('Source') || themes[themeId].serif.includes('Playfair') ? '(Google Fonts)' : '(system font)'}</li>
+                    <li>Monospace: ${themes[themeId].mono} ${themes[themeId].mono.includes('JetBrains') || themes[themeId].mono.includes('Source') || themes[themeId].mono.includes('Fira') ? '(Google Fonts)' : '(system font)'}</li>
+                </ul>
+            `;
+
+            console.log(`🎨 Switched to: ${themes[themeId].name}`);
+            console.log(`📝 Fonts: ${themes[themeId].sans}, ${themes[themeId].serif}, ${themes[themeId].mono}`);
+
+            // Add a subtle transition effect
+            document.body.style.transition = 'all 0.3s ease';
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 300);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 Font Switching Test Loaded');
+            console.log('📝 Current fonts should be: Inter, Georgia, JetBrains Mono');
+        });
+    </script>
+</body>
+</html>

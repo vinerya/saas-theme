@@ -1,0 +1,48 @@
+{
+  "name": "saas-theme-cli",
+  "version": "1.0.2",
+  "description": "Command-line interface for SaaS theme management",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "saas-theme": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "saas-theme-core": "^1.0.0",
+    "commander": "^11.0.0",
+    "chalk": "^4.1.2",
+    "ora": "^5.4.1",
+    "inquirer": "^8.2.6",
+    "fast-glob": "^3.3.0",
+    "fs-extra": "^11.1.1",
+    "chokidar": "^3.5.3"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^8.2.6",
+    "@types/fs-extra": "^11.0.1"
+  },
+  "keywords": [
+    "cli",
+    "theming",
+    "saas",
+    "design-tokens",
+    "build-tool"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vinerya/saas-theme.git",
+    "directory": "packages/cli"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "saas-theme",
+  "version": "1.0.0",
+  "description": "A complete workflow for multi-tenant SaaS theming with JSON tokens, validation, and build tools",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "eslint packages/*/src/**/*.ts",
+    "clean": "npm run clean --workspaces",
+    "dev": "npm run dev --workspaces --if-present",
+    "publish:all": "npm run build && npm publish --workspaces --access public",
+    "build:core": "npm run build --workspace=saas-theme-core",
+    "build:cli": "npm run build --workspace=saas-theme-cli",
+    "build:tailwind": "npm run build --workspace=saas-theme-tailwind-preset",
+    "publish:core": "npm run build:core && npm publish --workspace=saas-theme-core --access public",
+    "publish:cli": "npm run build:cli && npm publish --workspace=saas-theme-cli --access public",
+    "publish:tailwind": "npm run build:tailwind && npm publish --workspace=saas-theme-tailwind-preset --access public"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "typescript": "^4.9.5",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "saas",
+    "theming",
+    "multi-tenant",
+    "css",
+    "tailwind",
+    "design-tokens",
+    "accessibility"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vinerya/saas-theme.git"
+  }
+}

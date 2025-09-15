@@ -1,0 +1,58 @@
+{
+  "name": "@saas-theme/storybook-addon",
+  "version": "1.0.0",
+  "description": "Storybook addon for SaaS theme preview and client approval workflows",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "preset.js"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@storybook/addons": "^7.0.0",
+    "@storybook/api": "^7.0.0",
+    "@storybook/components": "^7.0.0",
+    "@storybook/core-events": "^7.0.0",
+    "@storybook/theming": "^7.0.0",
+    "@saas-theme/core": "^1.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  },
+  "peerDependencies": {
+    "@storybook/addons": "^7.0.0",
+    "@storybook/api": "^7.0.0",
+    "@storybook/components": "^7.0.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "keywords": [
+    "storybook",
+    "addon",
+    "theming",
+    "saas",
+    "multi-tenant",
+    "design-tokens"
+  ],
+  "author": "SaaS Theme Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/saas-theme.git",
+    "directory": "packages/storybook-addon"
+  },
+  "storybook": {
+    "displayName": "SaaS Theme Switcher",
+    "supportedFrameworks": ["react", "vue", "angular", "web-components", "html"],
+    "icon": "https://saas-theme.dev/icon.svg"
+  }
+}

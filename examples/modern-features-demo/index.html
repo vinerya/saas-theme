@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SaaS Theme Toolkit - Modern Features Demo</title>
+    <link id="theme-css" rel="stylesheet" href="./themes/modern-demo.css">
+    <style>
+        /* Modern CSS Features Demo Styles */
+
+        /* CSS Layers */
+        @layer reset, base, components, utilities;
+
+        @layer reset {
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+        }
+
+        @layer base {
+            body {
+                font-family: var(--font-family-sans);
+                background: var(--color-background);
+                color: var(--color-text);
+                line-height: var(--line-height-normal);
+                min-block-size: 100vh;
+            }
+        }
+
+        @layer components {
+            /* Container Query Components */
+            .card-container {
+                container-type: inline-size;
+                container-name: card;
+            }
+
+            .responsive-card {
+                background: var(--color-surface);
+                padding: var(--spacing-md);
+                border-radius: var(--border-radius-lg);
+                box-shadow: var(--shadow-md);
+                margin-block-end: var(--spacing-lg);
+            }
+
+            @container card (min-width: 400px) {
+                .responsive-card {
+                    padding: var(--spacing-xl);
+                    display: grid;
+                    grid-template-columns: auto 1fr;
+                    gap: var(--spacing-lg);
+                    align-items: center;
+                }
+
+                .responsive-card h3 {
+                    font-size: var(--font-size-xl);
+                }
+            }
+
+            @container card (min-width: 600px) {
+                .responsive-card {
+                    padding: var(--spacing-2xl);
+                }
+
+                .responsive-card h3 {
+                    font-size: var(--font-size-2xl);
+                }
+            }
+
+            /* Modern Grid Layouts */
+            .grid-showcase {
+                display: grid;
+                grid-template-columns: var(--grid-auto-fit-cards);
+                gap: var(--grid-gap-responsive);
+                margin-block: var(--spacing-xl);
+            }
+
+            .dashboard-layout {
+                display: grid;
+                grid-template-areas: var(--grid-area-layout);
+                grid-template-columns: var(--grid-template-sidebar);
+                grid-template-rows: auto 1fr auto;
+                gap: var(--spacing-md);
+                min-block-size: 100vh;
+            }
+
+            .header { grid-area: header; }
+            .sidebar { grid-area: sidebar; }
+            .main { grid-area: main; }
+            .footer { grid-area: footer; }
+
+            /* Glassmorphism Components */
+            .glass-card {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(var(--blur-lg));
+                -webkit-backdrop-filter: blur(var(--blur-lg));
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                border-radius: var(--border-radius-xl);
+                padding: var(--spacing-lg);
+                box-shadow: var(--shadow-xl);
+                transition: all var(--duration-normal) var(--easing-easeOut);
+            }
+
+            .glass-card:hover {
+                transform: translateY(-2px);
+                box-shadow: var(--shadow-xl), 0 0 20px rgba(255,255,255,0.1);
+            }
+
+            /* Modern Color Functions */
+            .color-mix-demo {
+                background: color-mix(in oklch, var(--color-primary) 80%, white);
+                color: var(--color-text);
+                padding: var(--spacing-md);
+                border-radius: var(--border-radius-md);
+                margin-block: var(--spacing-sm);
+            }
+
+            /* Logical Properties */
+            .logical-spacing {
+                padding-inline: var(--padding-inline-auto);
+                margin-inline: var(--margin-inline-auto);
+                inline-size: var(--inline-size-container);
+                max-inline-size: 1200px;
+            }
+
+            /* Advanced Animations */
+            .bounce-animation {
+                animation: bounce var(--duration-slow) var(--easing-bounce) infinite;
+            }
+
+            @keyframes bounce {
+                0%, 20%, 53%, 80%, 100% {
+                    transform: translate3d(0,0,0);
+                }
+                40%, 43% {
+                    transform: translate3d(0,-30px,0);
+                }
+                70% {
+                    transform: translate3d(0,-15px,0);
+                }
+                90% {
+                    transform: translate3d(0,-4px,0);
+                }
+            }
+
+            /* Hero Theme Showcase */
+            .hero-theme-preview {
+                background: var(--gradient-hero);
+                color: white;
+                padding: var(--spacing-2xl);
+                border-radius: var(--border-radius-xl);
+                text-align: center;
+                margin-block: var(--spacing-xl);
+            }
+
+            .feature-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: var(--spacing-lg);
+                margin-block: var(--spacing-xl);
+            }
+
+            .feature-card {
+                background: var(--color-surface);
+                padding: var(--spacing-lg);
+                border-radius: var(--border-radius-lg);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                transition: all var(--duration-normal) ease;
+            }
+
+            .feature-card:hover {
+                transform: translateY(-4px);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .theme-switcher {
+                position: fixed;
+                top: var(--spacing-lg);
+                right: var(--spacing-lg);
+                background: var(--color-surface);
+                padding: var(--spacing-md);
+                border-radius: var(--border-radius-lg);
+                box-shadow: var(--shadow-lg);
+                z-index: 1000;
+            }
+
+            .theme-switcher select {
+                background: var(--color-background);
+                color: var(--color-text);
+                border: 1px solid var(--color-secondary);
+                padding: var(--spacing-sm);
+                border-radius: var(--border-radius-md);
+                font-size: var(--font-size-sm);
+            }
+        }
+
+        @layer utilities {
+            .text-center { text-align: center; }
+            .mb-lg { margin-block-end: var(--spacing-lg); }
+            .p-xl { padding: var(--spacing-xl); }
+        }
+
+        /* Responsive Design with Modern Units */
+        @media (max-width: 768px) {
+            .dashboard-layout {
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "sidebar"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <label for="theme-select">Theme:</label>
+        <select id="theme-select" onchange="switchTheme(this.value)">
+            <option value="modern-demo">Modern Demo</option>
+            <option value="minimal">Minimal</option>
+            <option value="corporate">Corporate</option>
+            <option value="healthcare">Healthcare</option>
+            <option value="fintech">Fintech</option>
+            <option value="glassmorphism">Glassmorphism</option>
+            <option value="dark-mode">Dark Mode</option>
+        </select>
+    </div>
+
+    <div class="logical-spacing">
+        <!-- Hero Section -->
+        <div class="hero-theme-preview">
+            <h1 style="font-size: var(--font-size-4xl); margin-block-end: var(--spacing-md);">
+                🚀 SaaS Theme Toolkit 2.0
+            </h1>
+            <p style="font-size: var(--font-size-lg); opacity: 0.9;">
+                Next-generation theming with modern CSS and advanced features
+            </p>
+        </div>
+
+        <!-- Modern Features Showcase -->
+        <section class="mb-lg">
+            <h2 class="text-center mb-lg" style="font-size: var(--font-size-3xl);">
+                🎨 New Features Showcase
+            </h2>
+
+            <div class="feature-grid">
+                <!-- Storybook Addon -->
+                <div class="feature-card">
+                    <h3 style="color: var(--color-primary); margin-block-end: var(--spacing-sm);">
+                        📚 Storybook Addon
+                    </h3>
+                    <p style="margin-block-end: var(--spacing-md);">
+                        Complete Storybook integration with theme switcher, validation, and client approval workflows.
+                    </p>
+                    <ul style="padding-inline-start: var(--spacing-md);">
+                        <li>Visual theme preview</li>
+                        <li>Real-time theme switching</li>
+                        <li>Export functionality</li>
+                        <li>Validation results</li>
+                    </ul>
+                </div>
+
+
+                <!-- Modern CSS Features -->
+                <div class="feature-card">
+                    <h3 style="color: var(--color-primary); margin-block-end: var(--spacing-sm);">
+                        🔮 Modern CSS Features
+                    </h3>
+                    <p style="margin-block-end: var(--spacing-md);">
+                        CSS Grid, Container Queries, CSS Layers, and modern color functions support.
+                    </p>
+                    <ul style="padding-inline-start: var(--spacing-md);">
+                        <li>Container Queries</li>
+                        <li>CSS Layers</li>
+                        <li>Logical Properties</li>
+                        <li>Color Functions</li>
+                    </ul>
+                </div>
+
+                <!-- Enhanced CLI -->
+                <div class="feature-card">
+                    <h3 style="color: var(--color-primary); margin-block-end: var(--spacing-sm);">
+                        ⚡ Enhanced CLI
+                    </h3>
+                    <p style="margin-block-end: var(--spacing-md);">
+                        Watch mode, theme templates, and advanced build features for developer productivity.
+                    </p>
+                    <ul style="padding-inline-start: var(--spacing-md);">
+                        <li>Watch mode with hot reload</li>
+                        <li>Pre-built theme templates</li>
+                        <li>Advanced validation</li>
+                        <li>Performance optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Container Queries Demo -->
+        <section class="mb-lg">
+            <h2 class="text-center mb-lg" style="font-size: var(--font-size-2xl);">
+                📱 Container Queries Demo
+            </h2>
+            <p class="text-center mb-lg">Resize your browser to see responsive cards that adapt based on their container size, not viewport size.</p>
+
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: var(--spacing-lg);">
+                <div class="card-container">
+                    <div class="responsive-card">
+                        <div>🎯</div>
+                        <div>
+                            <h3>Small Container</h3>
+                            <p>This card adapts to its container width using @container queries.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card-container">
+                    <div class="responsive-card">
+                        <div>🚀</div>
+                        <div>
+                            <h3>Large Container</h3>
+                            <p>Notice how this card has different styling based on its container size, not the viewport size. This is the power of container queries!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Grid Layouts -->
+        <section class="mb-lg">
+            <h2 class="text-center mb-lg" style="font-size: var(--font-size-2xl);">
+                🎛️ Modern Grid Layouts
+            </h2>
+
+            <div class="grid-showcase">
+                <div class="glass-card">
+                    <h3 style="margin-block-end: var(--spacing-sm);">Auto-Fit Grid</h3>
+                    <p>This grid uses CSS Grid with auto-fit and minmax for perfect responsive behavior.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="margin-block-end: var(--spacing-sm);">Glassmorphism</h3>
+                    <p>Modern glass effect with backdrop-filter and subtle transparency.</p>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="margin-block-end: var(--spacing-sm);">CSS Variables</h3>
+                    <p>All spacing, colors, and effects are controlled by CSS custom properties.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Functions Demo -->
+        <section class="mb-lg">
+            <h2 class="text-center mb-lg" style="font-size: var(--font-size-2xl);">
+                🌈 Modern Color Functions
+            </h2>
+
+            <div class="color-mix-demo">
+                <h3>Color-Mix Function</h3>
+                <p>This background uses the modern color-mix() function to blend the primary color with white.</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--spacing-md);">
+                <div style="background: oklch(0.7 0.15 200); color: white; padding: var(--spacing-md); border-radius: var(--border-radius-md); text-align: center;">
+                    <strong>OKLCH Color</strong><br>
+                    <small>oklch(0.7 0.15 200)</small>
+                </div>
+                <div style="background: color-mix(in oklch, var(--color-primary) 60%, var(--color-secondary)); color: white; padding: var(--spacing-md); border-radius: var(--border-radius-md); text-align: center;">
+                    <strong>Color Mix</strong><br>
+                    <small>Primary + Secondary</small>
+                </div>
+                <div style="background: var(--gradient-hero); color: white; padding: var(--spacing-md); border-radius: var(--border-radius-md); text-align: center;">
+                    <strong>CSS Gradient</strong><br>
+                    <small>Multi-stop gradient</small>
+                </div>
+            </div>
+        </section>
+
+        <!-- Animation Showcase -->
+        <section class="mb-lg">
+            <h2 class="text-center mb-lg" style="font-size: var(--font-size-2xl);">
+                ✨ Advanced Animations
+            </h2>
+
+            <div style="text-align: center;">
+                <div class="bounce-animation" style="display: inline-block; font-size: var(--font-size-4xl); margin: var(--spacing-lg);">
+                    🎾
+                </div>
+                <p>Bouncing animation using custom easing functions from theme tokens</p>
+            </div>
+        </section>
+
+        <!-- CLI Templates Showcase -->
+        <section class="mb-lg">
+            <h2 class="text-center mb-lg" style="font-size: var(--font-size-2xl);">
+                🛠️ CLI Theme Templates
+            </h2>
+
+            <div style="background: var(--color-surface); padding: var(--spacing-xl); border-radius: var(--border-radius-lg); margin-block: var(--spacing-lg);">
+                <h3 style="margin-block-end: var(--spacing-md);">Available Templates:</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-md);">
+                    <div style="padding: var(--spacing-md); background: var(--color-background); border-radius: var(--border-radius-md);">
+                        <strong>Minimal</strong> - Clean and simple
+                    </div>
+                    <div style="padding: var(--spacing-md); background: var(--color-background); border-radius: var(--border-radius-md);">
+                        <strong>Corporate</strong> - Professional business
+                    </div>
+                    <div style="padding: var(--spacing-md); background: var(--color-background); border-radius: var(--border-radius-md);">
+                        <strong>Healthcare</strong> - Calming medical
+                    </div>
+                    <div style="padding: var(--spacing-md); background: var(--color-background); border-radius: var(--border-radius-md);">
+                        <strong>Fintech</strong> - Gold and navy
+                    </div>
+                    <div style="padding: var(--spacing-md); background: var(--color-background); border-radius: var(--border-radius-md);">
+                        <strong>Glassmorphism</strong> - Modern glass effects
+                    </div>
+                    <div style="padding: var(--spacing-md); background: var(--color-background); border-radius: var(--border-radius-md);">
+                        <strong>Dark Mode</strong> - Purple accents
+                    </div>
+                </div>
+
+                <div style="margin-block-start: var(--spacing-lg); padding: var(--spacing-md); background: #1a1a1a; color: #00ff00; border-radius: var(--border-radius-md); font-family: var(--font-family-mono); font-size: var(--font-size-sm);">
+                    <div>$ saas-theme templates</div>
+                    <div>$ saas-theme init --template glassmorphism --tenant my-client</div>
+                    <div>$ saas-theme watch --input ./themes --output ./dist</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: var(--spacing-2xl); margin-block-start: var(--spacing-2xl); border-top: 1px solid rgba(255,255,255,0.1);">
+            <h3 style="margin-block-end: var(--spacing-md);">🎉 SaaS Theme Toolkit 2.0</h3>
+            <p style="opacity: 0.8;">
+                The most advanced theming solution for multi-tenant SaaS applications
+            </p>
+            <div style="margin-block-start: var(--spacing-lg);">
+                <span style="background: var(--color-secondary); color: white; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--border-radius-full); font-size: var(--font-size-sm); margin-inline: var(--spacing-xs);">
+                    Modern CSS
+                </span>
+                <span style="background: var(--color-success); color: white; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--border-radius-full); font-size: var(--font-size-sm); margin-inline: var(--spacing-xs);">
+                    Accessible
+                </span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Theme switching functionality
+        const themes = {
+            'modern-demo': 'Modern Demo Theme',
+            'minimal': 'Minimal Theme',
+            'corporate': 'Corporate Theme',
+            'healthcare': 'Healthcare Theme',
+            'fintech': 'Fintech Theme',
+            'glassmorphism': 'Glassmorphism Theme',
+            'dark-mode': 'Dark Mode Theme'
+        };
+
+        function switchTheme(themeId) {
+            const themeLink = document.getElementById('theme-css');
+            themeLink.href = `./themes/${themeId}.css`;
+
+            console.log(`🎨 Switched to: ${themes[themeId]}`);
+
+            // Add a subtle transition effect
+            document.body.style.transition = 'all 0.3s ease';
+            setTimeout(() => {
+                document.body.style.transition = '';
+            }, 300);
+        }
+
+        // Add some interactive features
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 SaaS Theme Toolkit 2.0 - Modern Features Demo');
+            console.log('Features loaded:');
+            console.log('  ✅ Storybook Addon');
+            console.log('  ✅ Modern CSS Features');
+            console.log('  ✅ Enhanced CLI');
+            console.log('  ✅ Container Queries');
+            console.log('  ✅ CSS Layers');
+            console.log('  ✅ Advanced Animations');
+
+            // Add hover effects to feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px) scale(1.02)';
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+
+        // Demonstrate container query responsiveness
+        function demonstrateContainerQueries() {
+            const containers = document.querySelectorAll('.card-container');
+            containers.forEach((container, index) => {
+                setTimeout(() => {
+                    container.style.width = container.style.width === '300px' ? '100%' : '300px';
+                }, index * 1000);
+            });
+        }
+
+        // Auto-demonstrate container queries every 10 seconds
+        setInterval(demonstrateContainerQueries, 10000);
+    </script>
+</body>
+</html>

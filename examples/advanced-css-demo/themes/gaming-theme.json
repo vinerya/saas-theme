@@ -1,0 +1,599 @@
+{
+  "$schema": "../../../schemas/theme.schema.json",
+  "metadata": {
+    "name": "Gaming Pro Theme",
+    "version": "1.0.0",
+    "tenant": "gaming-pro",
+    "description": "High-performance gaming theme with advanced CSS features, neon effects, and dynamic animations",
+    "author": "SaaS Theme Toolkit"
+  },
+  "tokens": {
+    "colors": {
+      "primary": "#00ff88",
+      "secondary": "#ff0080",
+      "accent": "#00d4ff",
+      "background": "#0a0a0f",
+      "surface": "#1a1a2e",
+      "surfaceHover": "#2a2a3e",
+      "text": "#ffffff",
+      "textMuted": "#a0a0b0",
+      "neonGreen": "#39ff14",
+      "neonPink": "#ff073a",
+      "neonBlue": "#00ffff",
+      "darkPurple": "#16213e",
+      "glowEffect": "#00ff88"
+    },
+    "typography": {
+      "fontFamily": {
+        "gaming": ["Orbitron", "Exo 2", "Rajdhani", "monospace"],
+        "display": ["Black Ops One", "Orbitron", "monospace"],
+        "mono": ["Fira Code", "JetBrains Mono", "monospace"]
+      },
+      "fontSize": {
+        "xs": "0.7rem",
+        "sm": "0.8rem",
+        "base": "0.9rem",
+        "lg": "1.1rem",
+        "xl": "1.3rem",
+        "2xl": "1.6rem",
+        "3xl": "2rem",
+        "4xl": "2.5rem",
+        "hero": "3.5rem"
+      },
+      "fontWeight": {
+        "light": 300,
+        "normal": 400,
+        "medium": 500,
+        "bold": 700,
+        "black": 900
+      }
+    },
+    "spacing": {
+      "xs": "0.2rem",
+      "sm": "0.4rem",
+      "md": "0.8rem",
+      "lg": "1.2rem",
+      "xl": "1.8rem",
+      "2xl": "2.4rem",
+      "3xl": "3.2rem"
+    },
+    "borderRadius": {
+      "none": "0",
+      "sm": "0.2rem",
+      "md": "0.4rem",
+      "lg": "0.8rem",
+      "xl": "1.2rem",
+      "full": "9999px"
+    },
+    "shadows": {
+      "glow": "0 0 20px rgba(0, 255, 136, 0.5)",
+      "neonGlow": "0 0 30px rgba(57, 255, 20, 0.8)",
+      "pinkGlow": "0 0 25px rgba(255, 7, 58, 0.6)",
+      "blueGlow": "0 0 35px rgba(0, 255, 255, 0.7)",
+      "intense": "0 0 50px rgba(0, 255, 136, 1)"
+    },
+    "modern": {
+      "grid": {
+        "templates": {
+          "gameLayout": "auto 1fr auto",
+          "dashboard": "300px 1fr 250px",
+          "inventory": "repeat(auto-fill, minmax(80px, 1fr))",
+          "leaderboard": "auto 1fr auto"
+        },
+        "areas": {
+          "gameUI": "\"header header header\" \"sidebar main chat\" \"footer footer footer\"",
+          "inventory": "\"items items\" \"stats actions\"",
+          "hud": "\"health mana\" \"minimap skills\""
+        },
+        "gaps": {
+          "tight": "0.2rem",
+          "normal": "0.8rem",
+          "wide": "1.6rem",
+          "dynamic": "clamp(0.4rem, 2vw, 1.6rem)"
+        }
+      },
+      "containerQueries": {
+        "containers": {
+          "gameCard": {
+            "type": "inline-size",
+            "name": "game-card"
+          },
+          "inventory": {
+            "type": "inline-size",
+            "name": "inventory"
+          },
+          "chatPanel": {
+            "type": "inline-size",
+            "name": "chat"
+          }
+        },
+        "queries": {
+          "cardCompact": {
+            "condition": "(max-width: 200px)",
+            "styles": {
+              "padding": "0.4rem",
+              "font-size": "0.7rem",
+              "border-radius": "0.2rem"
+            }
+          },
+          "cardExpanded": {
+            "condition": "(min-width: 300px)",
+            "styles": {
+              "padding": "1.2rem",
+              "font-size": "1rem",
+              "border-radius": "0.8rem"
+            }
+          },
+          "inventoryGrid": {
+            "condition": "(min-width: 400px)",
+            "styles": {
+              "grid-template-columns": "repeat(8, 1fr)",
+              "gap": "0.4rem"
+            }
+          }
+        }
+      },
+      "layers": {
+        "order": ["reset", "base", "effects", "components", "hud", "overlays"],
+        "definitions": {
+          "effects": {
+            "styles": {
+              ".glow-effect": {
+                "filter": "drop-shadow(0 0 10px var(--color-glow-effect))",
+                "animation": "pulse-glow 2s ease-in-out infinite alternate"
+              }
+            }
+          },
+          "hud": {
+            "styles": {
+              ".hud-element": {
+                "background": "rgba(26, 26, 46, 0.9)",
+                "border": "1px solid var(--color-primary)",
+                "backdrop-filter": "blur(10px)"
+              }
+            }
+          }
+        }
+      },
+      "logicalProperties": {
+        "inlineSize": {
+          "gameContainer": "clamp(320px, 95vw, 1920px)",
+          "sidebar": "300px",
+          "chatPanel": "250px",
+          "inventorySlot": "80px"
+        },
+        "blockSize": {
+          "header": "60px",
+          "footer": "40px",
+          "inventorySlot": "80px"
+        },
+        "marginInline": {
+          "auto": "auto",
+          "tight": "0.2rem",
+          "normal": "0.8rem"
+        },
+        "paddingInline": {
+          "tight": "0.4rem",
+          "normal": "0.8rem",
+          "wide": "1.6rem"
+        }
+      },
+      "colorFunctions": {
+        "oklch": {
+          "neonGreen": "oklch(0.8 0.3 140)",
+          "neonPink": "oklch(0.7 0.4 340)",
+          "neonBlue": "oklch(0.8 0.25 200)",
+          "darkBase": "oklch(0.1 0.02 240)"
+        },
+        "colorMix": {
+          "glowGreen": "color-mix(in oklch, var(--color-neon-green) 60%, transparent)",
+          "glowPink": "color-mix(in oklch, var(--color-neon-pink) 50%, transparent)",
+          "surfaceGlow": "color-mix(in srgb, var(--color-surface) 80%, var(--color-primary))",
+          "textGlow": "color-mix(in oklch, var(--color-text) 90%, var(--color-neon-green))"
+        }
+      },
+      "advanced": {
+        "anchorPositioning": {
+          "anchors": {
+            "healthBar": {
+              "name": "health-anchor",
+              "element": ".health-bar",
+              "fallback": {
+                "position": "fixed",
+                "top": "20px",
+                "left": "20px"
+              }
+            },
+            "skillTooltip": {
+              "name": "skill-anchor",
+              "element": ".skill-icon",
+              "fallback": {
+                "position": "absolute",
+                "top": "-50px",
+                "left": "50%"
+              }
+            },
+            "inventoryTooltip": {
+              "name": "item-anchor",
+              "element": ".inventory-slot",
+              "fallback": {
+                "position": "absolute",
+                "top": "100%",
+                "right": "0"
+              }
+            }
+          },
+          "positions": {
+            "healthTooltip": {
+              "anchor": "healthBar",
+              "positionAnchor": "health-anchor",
+              "insetArea": "right",
+              "fallbackStrategy": "flip"
+            },
+            "skillDescription": {
+              "anchor": "skillTooltip",
+              "positionAnchor": "skill-anchor",
+              "insetArea": "top",
+              "fallbackStrategy": "shift"
+            },
+            "itemDetails": {
+              "anchor": "inventoryTooltip",
+              "positionAnchor": "item-anchor",
+              "insetArea": "bottom right",
+              "fallbackStrategy": "flip"
+            }
+          }
+        },
+        "viewTransitions": {
+          "transitions": {
+            "levelUp": {
+              "duration": "1s",
+              "easing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)",
+              "viewTransitionName": "level-up",
+              "oldImage": {
+                "animation": "scale-out 0.3s ease-out"
+              },
+              "newImage": {
+                "animation": "level-up-burst 0.7s 0.3s ease-out both"
+              },
+              "group": {
+                "animation": "glow-pulse 1s ease-in-out",
+                "isolate": true
+              }
+            },
+            "sceneTransition": {
+              "duration": "0.8s",
+              "easing": "ease-in-out",
+              "viewTransitionName": "scene-change",
+              "oldImage": {
+                "animation": "slide-out-left 0.4s ease-in"
+              },
+              "newImage": {
+                "animation": "slide-in-right 0.4s 0.4s ease-out both"
+              }
+            },
+            "inventoryOpen": {
+              "duration": "0.4s",
+              "easing": "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+              "viewTransitionName": "inventory-toggle",
+              "newImage": {
+                "animation": "inventory-slide-up 0.4s ease-out"
+              }
+            }
+          },
+          "animations": {
+            "levelUpBurst": {
+              "keyframes": {
+                "0%": {
+                  "transform": "scale(0) rotate(0deg)",
+                  "opacity": "0",
+                  "filter": "brightness(0)"
+                },
+                "50%": {
+                  "transform": "scale(1.2) rotate(180deg)",
+                  "opacity": "1",
+                  "filter": "brightness(2) hue-rotate(90deg)"
+                },
+                "100%": {
+                  "transform": "scale(1) rotate(360deg)",
+                  "opacity": "1",
+                  "filter": "brightness(1)"
+                }
+              },
+              "duration": "0.7s",
+              "easing": "ease-out",
+              "fillMode": "both"
+            },
+            "glowPulse": {
+              "keyframes": {
+                "0%": {
+                  "box-shadow": "0 0 20px var(--color-primary)"
+                },
+                "50%": {
+                  "box-shadow": "0 0 40px var(--color-primary), 0 0 60px var(--color-accent)"
+                },
+                "100%": {
+                  "box-shadow": "0 0 20px var(--color-primary)"
+                }
+              },
+              "duration": "1s",
+              "easing": "ease-in-out"
+            },
+            "inventorySlideUp": {
+              "keyframes": {
+                "from": {
+                  "transform": "translateY(100%) scale(0.8)",
+                  "opacity": "0"
+                },
+                "to": {
+                  "transform": "translateY(0) scale(1)",
+                  "opacity": "1"
+                }
+              },
+              "duration": "0.4s",
+              "easing": "ease-out"
+            }
+          },
+          "fallbacks": {
+            "levelUp": {
+              "property": "transform",
+              "duration": "1s",
+              "easing": "cubic-bezier(0.68, -0.55, 0.265, 1.55)"
+            },
+            "sceneTransition": {
+              "property": "opacity",
+              "duration": "0.8s",
+              "easing": "ease-in-out"
+            }
+          }
+        },
+        "cssNesting": {
+          "rules": {
+            "gameButton": {
+              "selector": ".game-btn",
+              "nested": {
+                "background": "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
+                "border": "2px solid var(--color-primary)",
+                "color": "var(--color-text)",
+                "padding": "var(--spacing-md) var(--spacing-lg)",
+                "border-radius": "var(--border-radius-lg)",
+                "font-family": "var(--font-family-gaming)",
+                "font-weight": "var(--font-weight-bold)",
+                "text-transform": "uppercase",
+                "letter-spacing": "0.1em",
+                "position": "relative",
+                "overflow": "hidden",
+                "transition": "all 0.3s ease",
+                "&::before": {
+                  "content": "''",
+                  "position": "absolute",
+                  "top": "0",
+                  "left": "-100%",
+                  "width": "100%",
+                  "height": "100%",
+                  "background": "linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent)",
+                  "transition": "left 0.5s ease"
+                },
+                "&:hover": {
+                  "transform": "translateY(-2px) scale(1.05)",
+                  "box-shadow": "var(--shadow-neon-glow)",
+                  "border-color": "var(--color-neon-green)",
+                  "&::before": {
+                    "left": "100%"
+                  }
+                },
+                "&:active": {
+                  "transform": "translateY(0) scale(0.98)"
+                },
+                "&.btn-secondary": {
+                  "background": "linear-gradient(135deg, var(--color-secondary), var(--color-neon-pink))",
+                  "border-color": "var(--color-secondary)",
+                  "&:hover": {
+                    "box-shadow": "var(--shadow-pink-glow)",
+                    "border-color": "var(--color-neon-pink)"
+                  }
+                }
+              }
+            },
+            "gameCard": {
+              "selector": ".game-card",
+              "nested": {
+                "background": "var(--color-surface)",
+                "border": "1px solid var(--color-primary)",
+                "border-radius": "var(--border-radius-lg)",
+                "padding": "var(--spacing-lg)",
+                "position": "relative",
+                "overflow": "hidden",
+                "transition": "all 0.3s ease",
+                "&::after": {
+                  "content": "''",
+                  "position": "absolute",
+                  "top": "0",
+                  "left": "0",
+                  "right": "0",
+                  "height": "2px",
+                  "background": "linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-secondary))",
+                  "opacity": "0",
+                  "transition": "opacity 0.3s ease"
+                },
+                "& .card-header": {
+                  "font-family": "var(--font-family-display)",
+                  "font-size": "var(--font-size-xl)",
+                  "color": "var(--color-primary)",
+                  "margin-bottom": "var(--spacing-md)",
+                  "text-shadow": "0 0 10px var(--color-primary)"
+                },
+                "& .card-content": {
+                  "color": "var(--color-text-muted)",
+                  "line-height": "1.6"
+                },
+                "&:hover": {
+                  "transform": "translateY(-4px)",
+                  "box-shadow": "var(--shadow-glow)",
+                  "border-color": "var(--color-neon-green)",
+                  "&::after": {
+                    "opacity": "1"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "houdiniWorklets": {
+          "paintWorklets": {
+            "neonBorder": {
+              "name": "neon-border",
+              "url": "/worklets/neon-border.js",
+              "properties": {
+                "--neon-color": {
+                  "syntax": "<color>",
+                  "initialValue": "#00ff88"
+                },
+                "--neon-intensity": {
+                  "syntax": "<number>",
+                  "initialValue": "1"
+                },
+                "--border-thickness": {
+                  "syntax": "<length>",
+                  "initialValue": "2px"
+                }
+              },
+              "fallback": {
+                "background": "linear-gradient(45deg, #00ff88, #00d4ff)",
+                "backgroundImage": "linear-gradient(45deg, var(--color-primary), var(--color-accent))"
+              }
+            },
+            "circuitPattern": {
+              "name": "circuit-pattern",
+              "url": "/worklets/circuit-pattern.js",
+              "properties": {
+                "--circuit-density": {
+                  "syntax": "<number>",
+                  "initialValue": "0.3"
+                },
+                "--circuit-color": {
+                  "syntax": "<color>",
+                  "initialValue": "#00ff88"
+                }
+              },
+              "fallback": {
+                "background": "repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,255,136,0.1) 10px, rgba(0,255,136,0.1) 20px)"
+              }
+            },
+            "energyField": {
+              "name": "energy-field",
+              "url": "/worklets/energy-field.js",
+              "properties": {
+                "--energy-speed": {
+                  "syntax": "<number>",
+                  "initialValue": "1"
+                },
+                "--energy-color": {
+                  "syntax": "<color>",
+                  "initialValue": "#00ffff"
+                }
+              },
+              "fallback": {
+                "background": "radial-gradient(circle, rgba(0,255,255,0.2) 0%, transparent 70%)"
+              }
+            }
+          },
+          "animationWorklets": {
+            "floatingParticles": {
+              "name": "floating-particles",
+              "url": "/worklets/floating-particles.js",
+              "timeline": "scroll()",
+              "fallback": {
+                "animation": "float 3s ease-in-out infinite alternate"
+              }
+            },
+            "energyPulse": {
+              "name": "energy-pulse",
+              "url": "/worklets/energy-pulse.js",
+              "timeline": "auto",
+              "fallback": {
+                "animation": "pulse 2s ease-in-out infinite"
+              }
+            }
+          },
+          "layoutWorklets": {
+            "hexagonGrid": {
+              "name": "hexagon-grid",
+              "url": "/worklets/hexagon-grid.js",
+              "fallback": {
+                "display": "grid",
+                "position": "relative"
+              }
+            }
+          }
+        }
+      }
+    },
+    "components": {
+      "button": {
+        "variants": {
+          "primary": {
+            "background": "linear-gradient(135deg, var(--color-primary), var(--color-accent))",
+            "color": "var(--color-text)",
+            "border": "2px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontFamily": "var(--font-family-gaming)",
+            "fontWeight": "var(--font-weight-bold)",
+            "textTransform": "uppercase",
+            "transition": "all 0.3s ease"
+          },
+          "neon": {
+            "background": "transparent",
+            "color": "var(--color-neon-green)",
+            "border": "2px solid var(--color-neon-green)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontFamily": "var(--font-family-gaming)",
+            "fontWeight": "var(--font-weight-bold)",
+            "textTransform": "uppercase",
+            "boxShadow": "var(--shadow-neon-glow)",
+            "transition": "all 0.3s ease"
+          },
+          "danger": {
+            "background": "linear-gradient(135deg, var(--color-secondary), var(--color-neon-pink))",
+            "color": "var(--color-text)",
+            "border": "2px solid var(--color-secondary)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-md) var(--spacing-lg)",
+            "fontFamily": "var(--font-family-gaming)",
+            "fontWeight": "var(--font-weight-bold)",
+            "textTransform": "uppercase",
+            "transition": "all 0.3s ease"
+          }
+        }
+      },
+      "card": {
+        "variants": {
+          "hud": {
+            "background": "rgba(26, 26, 46, 0.9)",
+            "border": "1px solid var(--color-primary)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "backdropFilter": "blur(10px)",
+            "boxShadow": "var(--shadow-glow)"
+          },
+          "inventory": {
+            "background": "var(--color-surface)",
+            "border": "2px solid var(--color-accent)",
+            "borderRadius": "var(--border-radius-md)",
+            "padding": "var(--spacing-sm)",
+            "boxShadow": "inset 0 0 10px rgba(0,212,255,0.3)"
+          },
+          "neon": {
+            "background": "rgba(0, 0, 0, 0.8)",
+            "border": "2px solid var(--color-neon-green)",
+            "borderRadius": "var(--border-radius-lg)",
+            "padding": "var(--spacing-lg)",
+            "boxShadow": "var(--shadow-neon-glow), inset 0 0 20px rgba(0,255,136,0.1)"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Modern CSS Features Demo</title>
+    <style>
+        /* Enhanced Modern CSS Features Demo */
+
+        /* CSS Layers for organized cascade */
+        @layer reset, base, layout, components, utilities;
+
+        @layer reset {
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+        }
+
+        @layer base {
+            :root {
+                /* Modern color spaces */
+                --primary: oklch(0.7 0.15 220);
+                --primary-fallback: #4f46e5;
+                --secondary: oklch(0.6 0.12 280);
+                --secondary-fallback: #7c3aed;
+                --success: oklch(0.7 0.15 140);
+                --success-fallback: #10b981;
+                --warning: oklch(0.8 0.15 80);
+                --warning-fallback: #f59e0b;
+                --error: oklch(0.65 0.2 25);
+                --error-fallback: #ef4444;
+
+                /* Logical properties for spacing */
+                --spacing-xs: 0.25rem;
+                --spacing-sm: 0.5rem;
+                --spacing-md: 1rem;
+                --spacing-lg: 1.5rem;
+                --spacing-xl: 2rem;
+
+                /* Container query breakpoints */
+                --container-sm: 320px;
+                --container-md: 768px;
+                --container-lg: 1024px;
+                --container-xl: 1280px;
+            }
+
+            body {
+                font-family: system-ui, -apple-system, sans-serif;
+                line-height: 1.6;
+                color: oklch(0.2 0 0);
+                color: #1f2937; /* Fallback */
+                background: oklch(0.98 0 0);
+                background: #f9fafb; /* Fallback */
+            }
+
+            h1, h2, h3, h4, h5, h6 {
+                font-weight: 600;
+                margin-block-end: var(--spacing-md);
+            }
+
+            p {
+                margin-block-end: var(--spacing-md);
+            }
+        }
+
+        @layer layout {
+            .container {
+                container-type: inline-size;
+                container-name: main;
+                max-inline-size: 1200px;
+                margin-inline: auto;
+                padding-inline: var(--spacing-md);
+            }
+
+            .grid-container {
+                container-type: inline-size;
+                container-name: grid;
+            }
+
+            .sidebar-container {
+                container-type: inline-size;
+                container-name: sidebar;
+            }
+        }
+
+        @layer components {
+            /* Enhanced Button Component */
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                padding-block: var(--spacing-sm);
+                padding-inline: var(--spacing-lg);
+                border: none;
+                border-radius: 0.375rem;
+                font-weight: 500;
+                text-decoration: none;
+                cursor: pointer;
+                transition: all 0.2s ease;
+                min-block-size: 44px; /* Accessibility: touch target */
+                min-inline-size: 44px;
+            }
+
+            .btn:focus-visible {
+                outline: 2px solid var(--primary, var(--primary-fallback));
+                outline-offset: 2px;
+            }
+
+            .btn-primary {
+                background: var(--primary, var(--primary-fallback));
+                color: white;
+            }
+
+            .btn-primary:hover {
+                background: oklch(from var(--primary) calc(l - 0.1) c h);
+                background: #3730a3; /* Fallback */
+            }
+
+            .btn-secondary {
+                background: var(--secondary, var(--secondary-fallback));
+                color: white;
+            }
+
+            /* Enhanced Card Component */
+            .card {
+                background: white;
+                border-radius: 0.5rem;
+                box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+                padding: var(--spacing-lg);
+                margin-block-end: var(--spacing-lg);
+            }
+
+            .card-header {
+                margin-block-end: var(--spacing-md);
+                padding-block-end: var(--spacing-md);
+                border-block-end: 1px solid oklch(0.9 0 0);
+                border-block-end: #e5e7eb; /* Fallback */
+            }
+
+            .card-title {
+                font-size: 1.25rem;
+                font-weight: 600;
+                margin-block-end: 0;
+            }
+
+            /* Enhanced Grid System */
+            .grid {
+                display: grid;
+                gap: var(--spacing-md);
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+
+            /* Container-aware grid patterns */
+            @container grid (min-width: 600px) {
+                .grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @container grid (min-width: 900px) {
+                .grid {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+            }
+
+            @container grid (min-width: 1200px) {
+                .grid {
+                    grid-template-columns: repeat(4, 1fr);
+                }
+            }
+
+            /* Style-based container queries */
+            @container style(--theme: dark) {
+                .card {
+                    background: oklch(0.15 0 0);
+                    background: #1f2937; /* Fallback */
+                    color: white;
+                }
+            }
+
+            /* Enhanced Navigation */
+            .nav {
+                background: white;
+                border-block-end: 1px solid oklch(0.9 0 0);
+                border-block-end: #e5e7eb; /* Fallback */
+                padding-block: var(--spacing-md);
+                margin-block-end: var(--spacing-xl);
+            }
+
+            .nav-list {
+                display: flex;
+                gap: var(--spacing-lg);
+                list-style: none;
+                align-items: center;
+            }
+
+            .nav-link {
+                color: oklch(0.4 0 0);
+                color: #6b7280; /* Fallback */
+                text-decoration: none;
+                font-weight: 500;
+                padding-block: var(--spacing-sm);
+                padding-inline: var(--spacing-md);
+                border-radius: 0.25rem;
+                transition: all 0.2s ease;
+            }
+
+            .nav-link:hover,
+            .nav-link:focus {
+                background: oklch(0.95 0 0);
+                background: #f3f4f6; /* Fallback */
+                color: var(--primary, var(--primary-fallback));
+            }
+
+            .nav-link:focus-visible {
+                outline: 2px solid var(--primary, var(--primary-fallback));
+                outline-offset: 2px;
+            }
+
+            /* Enhanced Form Components */
+            .form-group {
+                margin-block-end: var(--spacing-lg);
+            }
+
+            .form-label {
+                display: block;
+                font-weight: 500;
+                margin-block-end: var(--spacing-sm);
+                color: oklch(0.3 0 0);
+                color: #374151; /* Fallback */
+            }
+
+            .form-input {
+                display: block;
+                inline-size: 100%;
+                padding-block: var(--spacing-sm);
+                padding-inline: var(--spacing-md);
+                border: 1px solid oklch(0.8 0 0);
+                border: 1px solid #d1d5db; /* Fallback */
+                border-radius: 0.375rem;
+                font-size: 1rem;
+                transition: all 0.2s ease;
+                min-block-size: 44px; /* Accessibility */
+            }
+
+            .form-input:focus {
+                outline: none;
+                border-color: var(--primary, var(--primary-fallback));
+                box-shadow: 0 0 0 3px oklch(from var(--primary) l c h / 0.1);
+                box-shadow: 0 0 0 3px rgb(79 70 229 / 0.1); /* Fallback */
+            }
+
+            /* Enhanced Sidebar */
+            .sidebar {
+                background: oklch(0.96 0 0);
+                background: #f9fafb; /* Fallback */
+                padding: var(--spacing-lg);
+                border-radius: 0.5rem;
+            }
+
+            @container sidebar (min-width: 300px) {
+                .sidebar {
+                    padding: var(--spacing-xl);
+                }
+
+                .sidebar-nav {
+                    display: flex;
+                    flex-direction: column;
+                    gap: var(--spacing-sm);
+                }
+            }
+
+            @container sidebar (max-width: 299px) {
+                .sidebar-nav {
+                    display: flex;
+                    flex-direction: row;
+                    gap: var(--spacing-sm);
+                    overflow-x: auto;
+                }
+            }
+
+            /* Color harmony examples */
+            .color-palette {
+                display: flex;
+                gap: var(--spacing-sm);
+                margin-block: var(--spacing-lg);
+            }
+
+            .color-swatch {
+                inline-size: 60px;
+                block-size: 60px;
+                border-radius: 0.5rem;
+                border: 2px solid white;
+                box-shadow: 0 2px 4px rgb(0 0 0 / 0.1);
+            }
+
+            .swatch-primary { background: var(--primary, var(--primary-fallback)); }
+            .swatch-secondary { background: var(--secondary, var(--secondary-fallback)); }
+            .swatch-success { background: var(--success, var(--success-fallback)); }
+            .swatch-warning { background: var(--warning, var(--warning-fallback)); }
+            .swatch-error { background: var(--error, var(--error-fallback)); }
+        }
+
+        @layer utilities {
+            /* Logical property utilities */
+            .m-0 { margin: 0; }
+            .m-1 { margin: var(--spacing-xs); }
+            .m-2 { margin: var(--spacing-sm); }
+            .m-3 { margin: var(--spacing-md); }
+            .m-4 { margin: var(--spacing-lg); }
+            .m-5 { margin: var(--spacing-xl); }
+
+            .p-0 { padding: 0; }
+            .p-1 { padding: var(--spacing-xs); }
+            .p-2 { padding: var(--spacing-sm); }
+            .p-3 { padding: var(--spacing-md); }
+            .p-4 { padding: var(--spacing-lg); }
+            .p-5 { padding: var(--spacing-xl); }
+
+            /* Logical margin utilities */
+            .ms-auto { margin-inline-start: auto; }
+            .me-auto { margin-inline-end: auto; }
+            .mx-auto { margin-inline: auto; }
+            .my-auto { margin-block: auto; }
+
+            /* Text utilities */
+            .text-center { text-align: center; }
+            .text-start { text-align: start; }
+            .text-end { text-align: end; }
+
+            /* Display utilities */
+            .d-none { display: none; }
+            .d-block { display: block; }
+            .d-flex { display: flex; }
+            .d-grid { display: grid; }
+
+            /* Accessibility utilities */
+            .sr-only {
+                position: absolute;
+                inline-size: 1px;
+                block-size: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0, 0, 0, 0);
+                white-space: nowrap;
+                border: 0;
+            }
+
+            .focus-visible:focus-visible {
+                outline: 2px solid var(--primary, var(--primary-fallback));
+                outline-offset: 2px;
+            }
+        }
+
+        /* RTL Support Examples */
+        [dir="rtl"] .nav-list {
+            flex-direction: row-reverse;
+        }
+
+        /* Dark mode support */
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --primary: oklch(0.8 0.15 220);
+                --primary-fallback: #6366f1;
+            }
+
+            body {
+                background: oklch(0.1 0 0);
+                background: #111827; /* Fallback */
+                color: oklch(0.9 0 0);
+                color: #f9fafb; /* Fallback */
+            }
+
+            .card {
+                background: oklch(0.15 0 0);
+                background: #1f2937; /* Fallback */
+                border: 1px solid oklch(0.25 0 0);
+                border: 1px solid #374151; /* Fallback */
+            }
+
+            .nav {
+                background: oklch(0.15 0 0);
+                background: #1f2937; /* Fallback */
+                border-block-end-color: oklch(0.25 0 0);
+                border-block-end-color: #374151; /* Fallback */
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* High contrast support */
+        @media (prefers-contrast: high) {
+            .btn {
+                border: 2px solid currentColor;
+            }
+
+            .card {
+                border: 2px solid currentColor;
+            }
+        }
+
+        /* Demo-specific styles */
+        .demo-section {
+            margin-block: var(--spacing-xl);
+            padding: var(--spacing-lg);
+            border: 1px solid oklch(0.9 0 0);
+            border: 1px solid #e5e7eb; /* Fallback */
+            border-radius: 0.5rem;
+        }
+
+        .demo-title {
+            color: var(--primary, var(--primary-fallback));
+            border-block-end: 2px solid var(--primary, var(--primary-fallback));
+            padding-block-end: var(--spacing-sm);
+            margin-block-end: var(--spacing-lg);
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-inline-start: 0;
+        }
+
+        .feature-list li {
+            padding-inline-start: var(--spacing-lg);
+            margin-block-end: var(--spacing-sm);
+            position: relative;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            inset-inline-start: 0;
+            color: var(--success, var(--success-fallback));
+            font-weight: bold;
+        }
+
+        /* Container query debugging (development only) */
+        @supports (container-type: inline-size) {
+            .debug-container {
+                outline: 2px dashed var(--primary, var(--primary-fallback));
+                outline-offset: -2px;
+                position: relative;
+            }
+
+            .debug-container::before {
+                content: attr(data-container-name);
+                position: absolute;
+                inset-block-start: 0;
+                inset-inline-start: 0;
+                background: var(--primary, var(--primary-fallback));
+                color: white;
+                padding: 2px 6px;
+                font-size: 0.75rem;
+                font-weight: bold;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="nav" role="navigation" aria-label="Main navigation">
+        <div class="container">
+            <ul class="nav-list">
+                <li><a href="#container-queries" class="nav-link">Container Queries</a></li>
+                <li><a href="#css-layers" class="nav-link">CSS Layers</a></li>
+                <li><a href="#logical-properties" class="nav-link">Logical Properties</a></li>
+                <li><a href="#color-functions" class="nav-link">Color Functions</a></li>
+                <li><a href="#grid-systems" class="nav-link">Grid Systems</a></li>
+                <li><a href="#accessibility" class="nav-link">Accessibility</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container" role="main">
+        <header class="text-center">
+            <h1>Enhanced Modern CSS Features Demo</h1>
+            <p>Explore cutting-edge CSS features with progressive enhancement and accessibility built-in.</p>
+        </header>
+
+        <section id="container-queries" class="demo-section">
+            <h2 class="demo-title">Container Queries</h2>
+            <p>Components that adapt to their container size, not just the viewport.</p>
+
+            <div class="grid-container debug-container" data-container-name="grid">
+                <div class="grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Responsive Card 1</h3>
+                        </div>
+                        <p>This card adapts based on the grid container's size, not the viewport.</p>
+                        <button class="btn btn-primary">Learn More</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Responsive Card 2</h3>
+                        </div>
+                        <p>Resize the browser to see how the grid layout changes based on container queries.</p>
+                        <button class="btn btn-secondary">Explore</button>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Responsive Card 3</h3>
+                        </div>
+                        <p>Container queries enable truly modular responsive design.</p>
+                        <button class="btn btn-primary">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Features Demonstrated:</h3>
+            <ul class="feature-list">
+                <li>Size-based container queries (@container)</li>
+                <li>Named containers for complex layouts</li>
+                <li>Progressive enhancement with fallbacks</li>
+                <li>Container-aware grid patterns</li>
+            </ul>
+        </section>
+
+        <section id="css-layers" class="demo-section">
+            <h2 class="demo-title">CSS Layers</h2>
+            <p>Organized cascade management with explicit layer ordering.</p>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Layer Hierarchy</h3>
+                </div>
+                <p>This demo uses CSS Layers to organize styles:</p>
+                <ol>
+                    <li><strong>@layer reset</strong> - CSS reset styles</li>
+                    <li><strong>@layer base</strong> - Base typography and colors</li>
+                    <li><strong>@layer layout</strong> - Layout containers and structure</li>
+                    <li><strong>@layer components</strong> - UI components</li>
+                    <li><strong>@layer utilities</strong> - Utility classes</li>
+                </ol>
+                <p>No more specificity battles or !important declarations needed!</p>
+            </div>
+
+            <h3>Features Demonstrated:</h3>
+            <ul class="feature-list">
+                <li>Explicit layer ordering (@layer)</li>
+                <li>Cascade control without specificity hacks</li>
+                <li>Organized stylesheet architecture</li>
+                <li>Predictable style inheritance</li>
+            </ul>
+        </section>
+
+        <section id="logical-properties" class="demo-section">
+            <h2 class="demo-title">Logical Properties</h2>
+            <p>Writing-mode aware properties that adapt to text direction.</p>
+
+            <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap;">
+                <div class="card" style="flex: 1; min-inline-size: 300px;">
+                    <div class="card-header">
+                        <h3 class="card-title">LTR Layout (English)</h3>
+                    </div>
+                    <p>This content uses logical properties like <code>margin-inline-start</code> and <code>padding-block</code>.</p>
+                    <p>Margins and padding automatically adapt to writing direction.</p>
+                </div>
+
+                <div class="card" dir="rtl" style="flex: 1; min-inline-size: 300px;">
+                    <div class="card-header">
+                        <h3 class="card-title">RTL Layout (العربية)</h3>
+                    </div>
+                    <p>هذا المحتوى يستخدم الخصائص المنطقية التي تتكيف تلقائياً مع اتجاه النص.</p>
+                    <p>الهوامش والحشو تتكيف تلقائياً مع اتجاه الكتابة.</p>
+                </div>
+            </div>
+
+            <h3>Features Demonstrated:</h3>
+            <ul class="feature-list">
+                <li>Logical margin and padding properties</li>
+                <li>Automatic RTL/LTR adaptation</li>
+                <li>Writing-mode aware layouts</li>
+                <li>Internationalization support</li>
+            </ul>
+        </section>
+
+        <section id="color-functions" class="demo-section">
+            <h2 class="demo-title">Enhanced Color Functions</h2>
+            <p>Modern color spaces and accessibility-validated color palettes.</p>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Color Harmony Palette</h3>
+                </div>
+                <p>Generated using OKLCH color space for perceptually uniform colors:</p>
+                <div class="color-palette">
+                    <div class="color-swatch swatch-primary" title="Primary: oklch(0.7 0.15 220)"></div>
+                    <div class="color-swatch swatch-secondary" title="Secondary: oklch(0.6 0.12 280)"></div>
+                    <div class="color-swatch swatch-success" title="Success: oklch(0.7 0.15 140)"></div>
+                    <div class="color-swatch swatch-warning" title="Warning: oklch(0.8 0.15 80)"></div>
+                    <div class="color-swatch swatch-error" title="Error: oklch(0.65 0.2 25)"></div>
+                </div>
+                <p>All colors meet WCAG AA contrast requirements with automatic fallbacks for older browsers.</p>
+            </div>
+
+            <h3>Features Demonstrated:</h3>
+            <ul class="feature-list">
+                <li>OKLCH color space for better color manipulation</li>
+                <li>Automatic fallbacks to sRGB</li>
+                <li>WCAG-compliant color combinations</li>
+                <li>Relative color syntax (where supported)</li>
+            </ul>
+        </section>
+
+        <section id="grid-systems" class="demo-section">
+            <h2 class="demo-title">Advanced Grid Systems</h2>
+            <p>Container-aware grids with accessibility features.</p>
+
+            <div class="sidebar-container debug-container" data-container-name="sidebar">
+                <div style="display: flex; gap: var(--spacing-lg); flex-wrap: wrap;">
+                    <aside class="sidebar" style="flex: 0 0 250px;">
+                        <h3>Responsive Sidebar</h3>
+                        <nav class="sidebar-nav" role="navigation" aria-label="Sidebar navigation">
+                            <a href="#" class="nav-link">Dashboard</a>
+                            <a href="#" class="nav-link">Analytics</a>
+                            <a href="#" class="nav-link">Reports</a>
+                            <a href="#" class="nav-link">Settings</a>
+                        </nav>
+                    </aside>
+
+                    <main style="flex: 1; min-inline-size: 300px;">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Container-Aware Content</h3>
+                            </div>
+                            <p>This sidebar adapts its layout based on its container size:</p>
+                            <ul>
+                                <li>Wide containers: Vertical navigation</li>
+                                <li>Narrow containers: Horizontal scrolling navigation</li>
+                            </ul>
+                            <p>Resize the browser to see the adaptive behavior.</p>
+                        </div>
+                    </main>
+                </div>
+            </div>
+
+            <h3>Features Demonstrated:</h3>
+            <ul class="feature-list">
+                <li>Container-responsive grid layouts</li>
+                <li>Adaptive navigation patterns</li>
+                <li>Accessibility-first design</li>
+                <li>Flexible content organization</li>
+            </ul>
+        </section>
+
+        <section id="accessibility" class="demo-section">
+            <h2 class="demo-title">Accessibility Features</h2>
+            <p>Built-in accessibility with WCAG compliance.</p>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Accessibility Demo Form</h3>
+                </div>
+                <form>
+                    <div class="form-group">
+                        <label for="name" class="form-label">
+                            Full Name <span aria-label="required">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            class="form-input focus-visible"
+                            required
+                            aria-required="true"
+                            aria-describedby="name-help"
+                        >
+                        <small id="name-help">Enter your full legal name</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">
+                            Email Address <span aria-label="required">*</span>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            class="form-input focus-visible"
+                            required
+                            aria-required="true"
+                            aria-describedby="email-help"
+                        >
+                        <small id="email-help">We'll never share your email</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea
+                            id="message"
+                            class="form-input focus-visible"
+                            rows="4"
+                            aria-describedby="message-help"
+                        ></textarea>
+                        <small id="message-help">Optional feedback or questions</small>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary focus-visible">
+                        <span class="sr-only">Submit the</span>
+                        Contact Form
+                    </button>
+                </form>
+            </div>
+
+            <h3>Features Demonstrated:</h3>
+            <ul class="feature-list">
+                <li>Proper form labeling and ARIA attributes</li>
+                <li>44px minimum touch targets</li>
+                <li>High contrast focus indicators</li>
+                <li>Screen reader friendly markup</li>
+                <li>Keyboard navigation support</li>
+                <li>Reduced motion preferences</li>
+            </ul>
+        </section>
+
+        <section class="demo-section">
+            <h2 class="demo-title">Browser Support & Fallbacks</h2>
+            <p>Progressive enhancement ensures compatibility across all browsers.</p>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3 class="card-title">Feature Detection</h3>
+                </div>
+                <div id="feature-support">
+                    <p>Checking browser support...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container text-center" style="margin-block-start: var(--spacing-xl); padding-block: var(--spacing-xl); border-block-start: 1px solid oklch(0.9 0 0);">
+        <p>&copy; 2024 SaaS Theme Toolkit - Enhanced Modern CSS Features Demo</p>
+        <p>
+            <a href="https://github.com/saas-theme-toolkit" class="nav-link">GitHub</a> |
+            <a href="../docs/ENHANCED_MODERN_CSS_GUIDE.md" class="nav-link">Documentation</a> |
+            <a href="../docs/MIGRATION_GUIDE.md" class="nav-link">Migration Guide</a>
+        </p>
+    </footer>
+
+    <script>
+        // Feature detection and progressive enhancement
+        function detectFeatures() {
+            const features = {
+                containerQueries: CSS.supports('container-type: inline-size'),
+                cssLayers: CSS.supports('@layer', 'test'),
+                logicalProperties: CSS.supports('margin-inline-start: 1rem'),
+                oklchColors: CSS.supports('color: oklch(0.7 0.15 220)'),
+                relativeColors: CSS.supports('color: oklch(from red l c h)'),
+                containerStyleQueries: CSS.supports('@container style(--theme: dark) {}')
+            };
+
+            return features;
+        }
+
+        function displayFeatureSupport() {
+            const features = detectFeatures();
+            const supportDiv = document.getElementById('feature-support');
+
+            let html = '<h4>Your Browser Supports:</h4><ul class="feature-list">';
+
+            const featureNames = {
+                containerQueries: 'Container Queries (@container)',
+                cssLayers: 'CSS Layers (@layer)',
+                logicalProperties: 'Logical Properties (margin-inline-start)',
+                oklchColors: 'OKLCH Color Space',
+                relativeColors: 'Relative Color Syntax',
+                containerStyleQueries: 'Style-based Container Queries'
+            };
+
+            Object.entries(features).forEach(([key, supported]) => {
+                const status = supported ? '✓' : '✗';
+                const className = supported ? 'text-success' : 'text-muted';
+                html += `<li><span class="${className}">${status}</span> ${featureNames[key]}</li>`;
+            });
+
+            html += '</ul>';
+
+            if (Object.values(features).some(f => !f)) {
+                html += '<p><strong>Note:</strong> Unsupported features will use fallbacks automatically.</p>';
+            }
+
+            supportDiv.innerHTML = html;
+        }
+
+        // Initialize feature detection on page load
+        document.addEventListener('DOMContentLoaded', displayFeatureSupport);
+
+        // Add smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add theme toggle functionality (demo)
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.style.getPropertyValue('--theme') === 'dark';
+            body.style.setProperty('--theme', isDark ? 'light' : 'dark');
+        }
+
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(e) {
+            // Add keyboard shortcuts for demo
+            if (e.altKey && e.key === 't') {
+                toggleTheme();
+            }
+        });
+
+        // Performance monitoring (demo)
+        if ('performance' in window) {
+            window.addEventListener('load', function() {
+                setTimeout(function() {
+                    const perfData = performance.getEntriesByType('navigation')[0];
+                    console.log('Page load performance:', {
+                        domContentLoaded: perfData.domContentLoadedEventEnd - perfData.domContentLoadedEventStart,
+                        loadComplete: perfData.loadEventEnd - perfData.loadEventStart,
+                        totalTime: perfData.loadEventEnd - perfData.fetchStart
+                    });
+                }, 0);
+            });
+        }
+    </script>
+</body>
+</html>
